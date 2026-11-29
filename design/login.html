@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | MediCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-700">
+
+  <!-- Top info bar -->
+  <div class="bg-blue-900 text-blue-100 text-xs hidden md:block">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between">
+      <span>📍 123 Health Avenue, Dhaka &nbsp;&nbsp; 🕒 Sat - Thu: 8:00 AM - 10:00 PM</span>
+      <span>📞 Call us: 01711-000000</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="bg-white/90 backdrop-blur sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 text-white flex items-center justify-center font-bold text-xl">+</span>
+        <span class="font-extrabold text-lg text-blue-900">MediCare</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="text-sm text-slate-600 hover:text-blue-600">Home</a>
+          <a href="about.html" class="text-sm text-slate-600 hover:text-blue-600">About</a>
+          <a href="departments.html" class="text-sm text-slate-600 hover:text-blue-600">Departments</a>
+          <a href="doctors.html" class="text-sm text-slate-600 hover:text-blue-600">Doctors</a>
+          <a href="services.html" class="text-sm text-slate-600 hover:text-blue-600">Services</a>
+          <a href="contact.html" class="text-sm text-slate-600 hover:text-blue-600">Contact</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-semibold text-blue-700 hover:underline">Login</a>
+        <a href="book-appointment.html" class="btn btn-primary btn-sm">Book Appointment</a>
+      </div>
+      <button id="menu-button" class="md:hidden p-2 text-2xl" aria-label="Menu">☰</button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 px-4 pb-4">
+      <a href="index.html" class="block py-2 text-slate-700">Home</a>
+      <a href="about.html" class="block py-2 text-slate-700">About</a>
+      <a href="departments.html" class="block py-2 text-slate-700">Departments</a>
+      <a href="doctors.html" class="block py-2 text-slate-700">Doctors</a>
+      <a href="services.html" class="block py-2 text-slate-700">Services</a>
+      <a href="contact.html" class="block py-2 text-slate-700">Contact</a>
+      <a href="login.html" class="block py-2 text-blue-700 font-semibold">Login / Register</a>
+      <a href="book-appointment.html" class="btn btn-primary w-full mt-2">Book Appointment</a>
+    </div>
+  </header>
+
+  <main>
+
+  <section class="max-w-md mx-auto px-4 mt-14">
+    <div class="card p-8">
+      <div class="text-center mb-6">
+        <span class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 to-sky-400 text-white flex items-center justify-center font-bold text-3xl">+</span>
+        <h1 class="text-2xl font-extrabold text-slate-800 mt-4">Welcome back</h1>
+        <p class="text-sm text-slate-500 mt-1">Log in with your mobile number</p>
+      </div>
+      <form class="space-y-4">
+        <div><label class="label">Mobile number</label><input class="input" placeholder="01712345678"></div><div><label class="label">Password</label><input type="password" class="input" placeholder="••••••••"></div>
+        <a href="user/dashboard.html" class="btn btn-primary w-full">Login</a><a href="admin/dashboard.html" class="block text-center text-xs text-slate-400 hover:text-blue-600">(design preview: open admin panel)</a>
+      </form>
+      <p class="text-sm text-center text-slate-500 mt-6">New here? <a href="register.html" class="text-blue-600 font-semibold">Create an account</a></p>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-950 text-blue-200 mt-20">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid gap-8 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-sky-400 text-white flex items-center justify-center font-bold text-xl">+</span>
+          <span class="font-extrabold text-lg text-white">MediCare</span>
+        </div>
+        <p class="text-sm text-blue-300 max-w-sm">MediCare is a trusted diagnostic center with experienced doctors and modern equipment. Caring for your health, every day.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="doctors.html" class="hover:text-white">Our Doctors</a></li>
+          <li><a href="services.html" class="hover:text-white">Services</a></li>
+          <li><a href="book-appointment.html" class="hover:text-white">Book Appointment</a></li>
+          <li><a href="faq.html" class="hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Contact</h4>
+        <ul class="space-y-2 text-sm">
+          <li>📍 123 Health Avenue, Dhaka</li>
+          <li>📞 01711-000000</li>
+          <li>🕒 Sat - Thu: 8:00 AM - 10:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-blue-900 py-4 text-center text-xs text-blue-400">© 2026 MediCare Clinic &amp; Diagnostic Center. Training project.</div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

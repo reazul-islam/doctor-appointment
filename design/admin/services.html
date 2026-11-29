@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services / Tests - Admin Panel | MediCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body class="bg-slate-100 text-slate-700">
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-blue-950 via-blue-900 to-blue-700 text-white transform -translate-x-full md:translate-x-0 md:static transition-transform print:hidden flex flex-col">
+    <a href="../index.html" class="flex items-center gap-2 px-5 h-16 border-b border-white/10">
+      <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-bold text-xl">+</span>
+      <span class="font-extrabold">MediCare <span class="text-blue-300 font-medium text-sm">Admin Panel</span></span>
+    </a>
+    <nav class="p-3 space-y-1 flex-1 overflow-y-auto">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏠</span>Dashboard</a>
+        <a href="appointments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📅</span>Appointments</a>
+        <a href="appointment-add.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>➕</span>Add Appointment</a>
+        <a href="doctors.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👨‍⚕️</span>Doctors</a>
+        <a href="departments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏥</span>Departments</a>
+        <a href="services.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-white/20 text-white"><span>🧪</span>Services / Tests</a>
+        <a href="users.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👥</span>Users</a>
+        <a href="messages.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>✉️</span>Messages</a>
+        <a href="reports.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📊</span>Reports</a>
+        <a href="settings.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>⚙️</span>Settings</a>
+        <a href="notifications.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🔔</span>Notifications</a>
+        <a href="profile.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👤</span>My Profile</a>
+    </nav>
+    <div class="p-3 border-t border-white/10">
+      <a href="../login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <!-- Top bar -->
+    <header class="bg-white shadow-sm h-16 px-4 md:px-6 flex items-center justify-between print:hidden">
+      <div class="flex items-center gap-3">
+        <button id="sidebar-button" class="md:hidden text-2xl" aria-label="Menu">☰</button>
+        <h1 class="font-bold text-slate-800 text-lg">Services / Tests</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="notifications.html" class="relative text-xl">🔔<span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">5</span></a>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center">C</div>
+          <div class="hidden sm:block leading-tight"><div class="text-sm font-semibold text-slate-800">Clinic Admin</div><div class="text-xs text-slate-500">Administrator</div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 md:p-6">
+
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="card p-6"><h3 class="font-bold text-slate-800 mb-4">Add service</h3><form class="space-y-4">
+      <div><label class="label">Name</label><input class="input"></div>
+      <div class="grid grid-cols-2 gap-3"><div><label class="label">Category</label><input class="input" placeholder="Imaging"></div><div><label class="label">Price (৳)</label><input type="number" class="input"></div></div>
+      <div><label class="label">Description</label><textarea rows="3" class="input"></textarea></div>
+      <button type="button" class="btn btn-primary w-full">Save service</button></form></div>
+    <div class="card lg:col-span-2 overflow-hidden"><table class="tbl">
+      <thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+      <tbody><tr><td><span class="mr-2">🩻</span><b>X-Ray</b></td><td>Imaging</td><td>৳ 500</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr><tr><td><span class="mr-2">🔊</span><b>Ultrasonography (USG)</b></td><td>Imaging</td><td>৳ 1200</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr><tr><td><span class="mr-2">🧲</span><b>MRI</b></td><td>Imaging</td><td>৳ 9000</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr><tr><td><span class="mr-2">💓</span><b>ECG</b></td><td>Cardiac</td><td>৳ 300</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr><tr><td><span class="mr-2">🫀</span><b>Echocardiogram</b></td><td>Cardiac</td><td>৳ 2000</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr><tr><td><span class="mr-2">🩸</span><b>Complete Blood Count</b></td><td>Pathology</td><td>৳ 400</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr><tr><td><span class="mr-2">🍬</span><b>Blood Sugar (FBS/RBS)</b></td><td>Pathology</td><td>৳ 150</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr><tr><td><span class="mr-2">🧪</span><b>Lipid Profile</b></td><td>Pathology</td><td>৳ 900</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr><tr><td><span class="mr-2">📦</span><b>Health Check-up Package</b></td><td>Package</td><td>৳ 3500</td><td><div class="flex gap-1"><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td></tr></tbody>
+    </table></div>
+  </div>
+    </main>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

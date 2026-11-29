@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Admin Panel | MediCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body class="bg-slate-100 text-slate-700">
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-blue-950 via-blue-900 to-blue-700 text-white transform -translate-x-full md:translate-x-0 md:static transition-transform print:hidden flex flex-col">
+    <a href="../index.html" class="flex items-center gap-2 px-5 h-16 border-b border-white/10">
+      <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-bold text-xl">+</span>
+      <span class="font-extrabold">MediCare <span class="text-blue-300 font-medium text-sm">Admin Panel</span></span>
+    </a>
+    <nav class="p-3 space-y-1 flex-1 overflow-y-auto">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-white/20 text-white"><span>🏠</span>Dashboard</a>
+        <a href="appointments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📅</span>Appointments</a>
+        <a href="appointment-add.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>➕</span>Add Appointment</a>
+        <a href="doctors.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👨‍⚕️</span>Doctors</a>
+        <a href="departments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏥</span>Departments</a>
+        <a href="services.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🧪</span>Services / Tests</a>
+        <a href="users.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👥</span>Users</a>
+        <a href="messages.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>✉️</span>Messages</a>
+        <a href="reports.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📊</span>Reports</a>
+        <a href="settings.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>⚙️</span>Settings</a>
+        <a href="notifications.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🔔</span>Notifications</a>
+        <a href="profile.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👤</span>My Profile</a>
+    </nav>
+    <div class="p-3 border-t border-white/10">
+      <a href="../login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <!-- Top bar -->
+    <header class="bg-white shadow-sm h-16 px-4 md:px-6 flex items-center justify-between print:hidden">
+      <div class="flex items-center gap-3">
+        <button id="sidebar-button" class="md:hidden text-2xl" aria-label="Menu">☰</button>
+        <h1 class="font-bold text-slate-800 text-lg">Dashboard</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="notifications.html" class="relative text-xl">🔔<span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">5</span></a>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center">C</div>
+          <div class="hidden sm:block leading-tight"><div class="text-sm font-semibold text-slate-800">Clinic Admin</div><div class="text-xs text-slate-500">Administrator</div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 md:p-6">
+
+  <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">👨‍⚕️</span><div><div class="text-2xl font-extrabold text-slate-800">8</div><div class="text-sm text-slate-500">Doctors</div></div></div>
+    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-2xl">👥</span><div><div class="text-2xl font-extrabold text-slate-800">126</div><div class="text-sm text-slate-500">Registered patients</div></div></div>
+    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl">📅</span><div><div class="text-2xl font-extrabold text-slate-800">14</div><div class="text-sm text-slate-500">Today's appointments</div></div></div>
+    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-2xl">⏳</span><div><div class="text-2xl font-extrabold text-slate-800">9</div><div class="text-sm text-slate-500">Pending appointments</div></div></div>
+  </div>
+  <div class="grid xl:grid-cols-3 gap-6 mt-6">
+    <div class="card xl:col-span-2 overflow-hidden">
+      <div class="p-6 pb-3 flex justify-between items-center"><h3 class="font-bold text-slate-800">Latest appointments</h3><a href="appointments.html" class="text-sm text-blue-600 font-semibold">View all</a></div>
+      <div class="overflow-x-auto"><table class="tbl">
+    <thead><tr><th>Code</th><th>Patient</th><th>Contact</th><th>Doctor</th><th>Date &amp; time</th><th>Status</th></tr></thead>
+    <tbody><tr>
+      <td class="font-semibold text-blue-700">MC-001<div class="text-[11px] text-slate-400 font-normal">29 Nov</div></td>
+      <td><div class="font-medium">Rahim Uddin</div><div class="text-xs text-slate-400">35 / Male · Self</div></td>
+      <td>01800000001<div class="text-xs text-slate-400">Registered</div></td>
+      <td>Dr. Habibur Rahman</td>
+      <td>30 Nov 2026<div class="text-xs text-slate-400">04:00 PM</div></td>
+      <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Pending</span></td>
+      
+    </tr><tr>
+      <td class="font-semibold text-blue-700">MC-002<div class="text-[11px] text-slate-400 font-normal">29 Nov</div></td>
+      <td><div class="font-medium">Amena Begum</div><div class="text-xs text-slate-400">62 / Female · Mother</div></td>
+      <td>01800000001<div class="text-xs text-slate-400">Registered</div></td>
+      <td>Dr. Anwar Hossain</td>
+      <td>01 Dec 2026<div class="text-xs text-slate-400">05:10 PM</div></td>
+      <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">Confirmed</span></td>
+      
+    </tr><tr>
+      <td class="font-semibold text-blue-700">MC-003<div class="text-[11px] text-slate-400 font-normal">29 Nov</div></td>
+      <td><div class="font-medium">Karim Mia</div><div class="text-xs text-slate-400">45 / Male · Self</div></td>
+      <td>01911111111<div class="text-xs text-amber-600">Guest</div></td>
+      <td>Dr. Mizanur Rahman</td>
+      <td>02 Dec 2026<div class="text-xs text-slate-400">06:00 PM</div></td>
+      <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Pending</span></td>
+      
+    </tr><tr>
+      <td class="font-semibold text-blue-700">MC-004<div class="text-[11px] text-slate-400 font-normal">29 Nov</div></td>
+      <td><div class="font-medium">Nasrin Sultana</div><div class="text-xs text-slate-400">8 / Female · Child</div></td>
+      <td>01822222222<div class="text-xs text-slate-400">Registered</div></td>
+      <td>Dr. Nusrat Jahan</td>
+      <td>29 Nov 2026<div class="text-xs text-slate-400">10:20 AM</div></td>
+      <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Completed</span></td>
+      
+    </tr><tr>
+      <td class="font-semibold text-blue-700">MC-005<div class="text-[11px] text-slate-400 font-normal">29 Nov</div></td>
+      <td><div class="font-medium">Salma Akter</div><div class="text-xs text-slate-400">28 / Female · Self</div></td>
+      <td>01800000002<div class="text-xs text-slate-400">Registered</div></td>
+      <td>Dr. Shirin Sultana</td>
+      <td>28 Nov 2026<div class="text-xs text-slate-400">03:30 PM</div></td>
+      <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">Cancelled</span></td>
+      
+    </tr></tbody></table></div>
+    </div>
+    <div class="space-y-6">
+      <div class="card p-6">
+        <h3 class="font-bold text-slate-800 mb-4">Quick actions</h3>
+        <div class="grid grid-cols-2 gap-3 text-sm font-medium text-center">
+          <a href="appointment-add.html" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100">➕<br>Add appointment</a>
+          <a href="doctors.html" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100">👨‍⚕️<br>Doctors</a>
+          <a href="reports.html" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100">📊<br>Reports</a>
+          <a href="messages.html" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100">✉️<br>Messages (3)</a>
+        </div>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-bold text-slate-800 mb-4">Appointments by status</h3>
+        
+        <div class="mb-3"><div class="flex justify-between text-sm"><span>Pending</span><b>9</b></div><div class="h-2 bg-slate-100 rounded-full mt-1"><div class="h-2 rounded-full bg-amber-400" style="width:45%"></div></div></div>
+        <div class="mb-3"><div class="flex justify-between text-sm"><span>Confirmed</span><b>6</b></div><div class="h-2 bg-slate-100 rounded-full mt-1"><div class="h-2 rounded-full bg-blue-500" style="width:30%"></div></div></div>
+        <div class="mb-3"><div class="flex justify-between text-sm"><span>Completed</span><b>4</b></div><div class="h-2 bg-slate-100 rounded-full mt-1"><div class="h-2 rounded-full bg-green-500" style="width:20%"></div></div></div>
+        <div class="mb-3"><div class="flex justify-between text-sm"><span>Cancelled</span><b>1</b></div><div class="h-2 bg-slate-100 rounded-full mt-1"><div class="h-2 rounded-full bg-red-400" style="width:5%"></div></div></div>
+      </div>
+    </div>
+  </div>
+    </main>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

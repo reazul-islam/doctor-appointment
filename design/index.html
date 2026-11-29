@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | MediCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-700">
+
+  <!-- Top info bar -->
+  <div class="bg-blue-900 text-blue-100 text-xs hidden md:block">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between">
+      <span>📍 123 Health Avenue, Dhaka &nbsp;&nbsp; 🕒 Sat - Thu: 8:00 AM - 10:00 PM</span>
+      <span>📞 Call us: 01711-000000</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="bg-white/90 backdrop-blur sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-sky-400 text-white flex items-center justify-center font-bold text-xl">+</span>
+        <span class="font-extrabold text-lg text-blue-900">MediCare</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+          <a href="index.html" class="text-sm text-blue-600 font-semibold">Home</a>
+          <a href="about.html" class="text-sm text-slate-600 hover:text-blue-600">About</a>
+          <a href="departments.html" class="text-sm text-slate-600 hover:text-blue-600">Departments</a>
+          <a href="doctors.html" class="text-sm text-slate-600 hover:text-blue-600">Doctors</a>
+          <a href="services.html" class="text-sm text-slate-600 hover:text-blue-600">Services</a>
+          <a href="contact.html" class="text-sm text-slate-600 hover:text-blue-600">Contact</a>
+      </nav>
+      <div class="hidden md:flex items-center gap-3">
+        <a href="login.html" class="text-sm font-semibold text-blue-700 hover:underline">Login</a>
+        <a href="book-appointment.html" class="btn btn-primary btn-sm">Book Appointment</a>
+      </div>
+      <button id="menu-button" class="md:hidden p-2 text-2xl" aria-label="Menu">☰</button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 px-4 pb-4">
+      <a href="index.html" class="block py-2 text-slate-700">Home</a>
+      <a href="about.html" class="block py-2 text-slate-700">About</a>
+      <a href="departments.html" class="block py-2 text-slate-700">Departments</a>
+      <a href="doctors.html" class="block py-2 text-slate-700">Doctors</a>
+      <a href="services.html" class="block py-2 text-slate-700">Services</a>
+      <a href="contact.html" class="block py-2 text-slate-700">Contact</a>
+      <a href="login.html" class="block py-2 text-blue-700 font-semibold">Login / Register</a>
+      <a href="book-appointment.html" class="btn btn-primary w-full mt-2">Book Appointment</a>
+    </div>
+  </header>
+
+  <main>
+
+  <!-- Hero -->
+  <section class="hero-bg text-white relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full"></div>
+    <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-sky-300/10 rounded-full"></div>
+    <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center relative">
+      <div>
+        <span class="inline-block bg-white/15 text-blue-50 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">✨ Trusted by 10,000+ patients</span>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Your Health, <br><span class="text-sky-300">Our Priority.</span></h1>
+        <p class="mt-5 text-blue-100 text-lg max-w-lg">Book an appointment with expert doctors in minutes. Modern diagnostic tests, friendly care, and no waiting in line.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="book-appointment.html" class="btn bg-white text-blue-700 hover:bg-blue-50 px-6 py-3 shadow-lg">📅 Book Appointment</a>
+          <a href="doctors.html" class="btn border border-white/40 text-white hover:bg-white/10 px-6 py-3">Find a Doctor</a>
+        </div>
+        <p class="mt-6 text-sm text-blue-200">No account needed — you can book as a guest.</p>
+      </div>
+      <!-- decorative booking preview card -->
+      <div class="hidden md:block">
+        <div class="bg-white rounded-3xl shadow-2xl p-6 text-slate-700 max-w-sm ml-auto rotate-2">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 text-xl rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">A</div>
+            <div><div class="font-bold text-slate-800">Dr. Anwar Hossain</div><div class="text-sm text-blue-600">Cardiology</div></div>
+          </div>
+          <div class="mt-5 text-xs font-semibold text-slate-500 uppercase">Available tomorrow</div>
+          <div class="grid grid-cols-3 gap-2 mt-2 text-sm">
+            <span class="py-2 text-center rounded-lg bg-blue-50 text-blue-700">05:00 PM</span>
+            <span class="py-2 text-center rounded-lg bg-blue-600 text-white">05:10 PM</span>
+            <span class="py-2 text-center rounded-lg bg-blue-50 text-blue-700">05:20 PM</span>
+            <span class="py-2 text-center rounded-lg bg-slate-100 text-slate-400 line-through">05:30 PM</span>
+            <span class="py-2 text-center rounded-lg bg-blue-50 text-blue-700">05:40 PM</span>
+            <span class="py-2 text-center rounded-lg bg-blue-50 text-blue-700">05:50 PM</span>
+          </div>
+          <div class="mt-5 bg-green-50 text-green-700 text-sm font-medium rounded-xl px-4 py-3">✅ Booking code: MC-014</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="max-w-6xl mx-auto px-4 -mt-10 relative">
+    <div class="card grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-100 text-center py-6 shadow-xl">
+      <div><div class="text-3xl font-extrabold text-blue-600">25+</div><div class="text-sm text-slate-500">Expert Doctors</div></div>
+      <div><div class="text-3xl font-extrabold text-blue-600">10k+</div><div class="text-sm text-slate-500">Happy Patients</div></div>
+      <div><div class="text-3xl font-extrabold text-blue-600">40+</div><div class="text-sm text-slate-500">Diagnostic Tests</div></div>
+      <div><div class="text-3xl font-extrabold text-blue-600">12</div><div class="text-sm text-slate-500">Years of Service</div></div>
+    </div>
+  </section>
+
+  <!-- Departments -->
+  <section class="max-w-7xl mx-auto px-4 mt-20">
+    <div class="text-center mb-10">
+      <span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Departments</span>
+      <h2 class="text-3xl font-extrabold text-slate-800 mt-1">Care for every need</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      
+      <a href="doctors.html" class="card p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition group">
+        <span class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-2xl transition">❤️</span>
+        <div><h3 class="font-bold text-slate-800">Cardiology</h3><p class="text-sm text-slate-500 mt-1">Heart and blood vessel care.</p></div>
+      </a>
+      <a href="doctors.html" class="card p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition group">
+        <span class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-2xl transition">🧠</span>
+        <div><h3 class="font-bold text-slate-800">Neurology</h3><p class="text-sm text-slate-500 mt-1">Brain, spine and nerve disorders.</p></div>
+      </a>
+      <a href="doctors.html" class="card p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition group">
+        <span class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-2xl transition">👶</span>
+        <div><h3 class="font-bold text-slate-800">Pediatrics</h3><p class="text-sm text-slate-500 mt-1">Healthcare for babies and children.</p></div>
+      </a>
+      <a href="doctors.html" class="card p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition group">
+        <span class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-2xl transition">🦴</span>
+        <div><h3 class="font-bold text-slate-800">Orthopedics</h3><p class="text-sm text-slate-500 mt-1">Bones, joints and muscles.</p></div>
+      </a>
+      <a href="doctors.html" class="card p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition group">
+        <span class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-2xl transition">🌸</span>
+        <div><h3 class="font-bold text-slate-800">Gynecology</h3><p class="text-sm text-slate-500 mt-1">Women's health and pregnancy care.</p></div>
+      </a>
+      <a href="doctors.html" class="card p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition group">
+        <span class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-2xl transition">🩺</span>
+        <div><h3 class="font-bold text-slate-800">General Medicine</h3><p class="text-sm text-slate-500 mt-1">General check-ups and common illnesses.</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-blue-50 mt-20 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">How it works</span>
+        <h2 class="text-3xl font-extrabold text-slate-800 mt-1">Book in 3 easy steps</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 text-center shadow-sm"><div class="w-12 h-12 mx-auto rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-4">1</div><h3 class="font-bold text-slate-800">Choose a doctor</h3><p class="text-sm text-slate-500 mt-2">Pick a department and doctor that fits your need.</p></div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-sm"><div class="w-12 h-12 mx-auto rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-4">2</div><h3 class="font-bold text-slate-800">Pick a time slot</h3><p class="text-sm text-slate-500 mt-2">Select a date and a free time. Book for yourself or a family member.</p></div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-sm"><div class="w-12 h-12 mx-auto rounded-full bg-blue-600 text-white font-bold flex items-center justify-center mb-4">3</div><h3 class="font-bold text-slate-800">Get your booking code</h3><p class="text-sm text-slate-500 mt-2">Show the code (like MC-014) when you arrive at the clinic.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured doctors -->
+  <section class="max-w-7xl mx-auto px-4 mt-20">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Our Doctors</span>
+        <h2 class="text-3xl font-extrabold text-slate-800 mt-1">Meet our specialists</h2>
+      </div>
+      <a href="doctors.html" class="text-blue-600 font-semibold text-sm hover:underline">View all →</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      
+  <div class="card p-6 hover:shadow-xl hover:-translate-y-1 transition">
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 text-xl rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">A</div>
+      <div>
+        <h3 class="font-bold text-slate-800">Dr. Anwar Hossain</h3>
+        <p class="text-sm text-blue-600 font-medium">Heart Specialist</p>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500 mt-4">MBBS, FCPS, MD (Cardiology)</p>
+    <div class="flex items-center justify-between mt-3 text-sm text-slate-600">
+      <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">Cardiology</span>
+      <span>15 yrs exp.</span>
+    </div>
+    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+      <span class="text-slate-800 font-bold">৳ 1000<span class="text-xs font-normal text-slate-400"> / visit</span></span>
+      <div class="flex gap-2">
+        <a href="doctor-profile.html" class="btn btn-outline btn-sm">Profile</a>
+        <a href="book-appointment.html" class="btn btn-primary btn-sm">Book</a>
+      </div>
+    </div>
+  </div>
+  <div class="card p-6 hover:shadow-xl hover:-translate-y-1 transition">
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 text-xl rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">F</div>
+      <div>
+        <h3 class="font-bold text-slate-800">Dr. Farhana Islam</h3>
+        <p class="text-sm text-blue-600 font-medium">Interventional Cardiology</p>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500 mt-4">MBBS, MD (Cardiology)</p>
+    <div class="flex items-center justify-between mt-3 text-sm text-slate-600">
+      <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">Cardiology</span>
+      <span>9 yrs exp.</span>
+    </div>
+    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+      <span class="text-slate-800 font-bold">৳ 800<span class="text-xs font-normal text-slate-400"> / visit</span></span>
+      <div class="flex gap-2">
+        <a href="doctor-profile.html" class="btn btn-outline btn-sm">Profile</a>
+        <a href="book-appointment.html" class="btn btn-primary btn-sm">Book</a>
+      </div>
+    </div>
+  </div>
+  <div class="card p-6 hover:shadow-xl hover:-translate-y-1 transition">
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 text-xl rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">K</div>
+      <div>
+        <h3 class="font-bold text-slate-800">Dr. Kamal Ahmed</h3>
+        <p class="text-sm text-blue-600 font-medium">Neurologist</p>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500 mt-4">MBBS, FCPS, MD (Neurology)</p>
+    <div class="flex items-center justify-between mt-3 text-sm text-slate-600">
+      <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">Neurology</span>
+      <span>12 yrs exp.</span>
+    </div>
+    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+      <span class="text-slate-800 font-bold">৳ 1000<span class="text-xs font-normal text-slate-400"> / visit</span></span>
+      <div class="flex gap-2">
+        <a href="doctor-profile.html" class="btn btn-outline btn-sm">Profile</a>
+        <a href="book-appointment.html" class="btn btn-primary btn-sm">Book</a>
+      </div>
+    </div>
+  </div>
+  <div class="card p-6 hover:shadow-xl hover:-translate-y-1 transition">
+    <div class="flex items-center gap-4">
+      <div class="w-16 h-16 text-xl rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">N</div>
+      <div>
+        <h3 class="font-bold text-slate-800">Dr. Nusrat Jahan</h3>
+        <p class="text-sm text-blue-600 font-medium">Child Specialist</p>
+      </div>
+    </div>
+    <p class="text-xs text-slate-500 mt-4">MBBS, DCH</p>
+    <div class="flex items-center justify-between mt-3 text-sm text-slate-600">
+      <span class="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">Pediatrics</span>
+      <span>8 yrs exp.</span>
+    </div>
+    <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+      <span class="text-slate-800 font-bold">৳ 600<span class="text-xs font-normal text-slate-400"> / visit</span></span>
+      <div class="flex gap-2">
+        <a href="doctor-profile.html" class="btn btn-outline btn-sm">Profile</a>
+        <a href="book-appointment.html" class="btn btn-primary btn-sm">Book</a>
+      </div>
+    </div>
+  </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="max-w-7xl mx-auto px-4 mt-20">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Diagnostic Services</span>
+        <h2 class="text-3xl font-extrabold text-slate-800 mt-1">Modern tests, accurate reports</h2>
+      </div>
+      <a href="services.html" class="text-blue-600 font-semibold text-sm hover:underline">All services →</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      
+      <div class="card p-5 flex items-center gap-4">
+        <span class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-2xl">🩻</span>
+        <div class="flex-1"><h3 class="font-semibold text-slate-800">X-Ray</h3><p class="text-xs text-slate-500">Imaging</p></div>
+        <span class="font-bold text-blue-600">৳ 500</span>
+      </div>
+      <div class="card p-5 flex items-center gap-4">
+        <span class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-2xl">🔊</span>
+        <div class="flex-1"><h3 class="font-semibold text-slate-800">Ultrasonography (USG)</h3><p class="text-xs text-slate-500">Imaging</p></div>
+        <span class="font-bold text-blue-600">৳ 1200</span>
+      </div>
+      <div class="card p-5 flex items-center gap-4">
+        <span class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-2xl">🧲</span>
+        <div class="flex-1"><h3 class="font-semibold text-slate-800">MRI</h3><p class="text-xs text-slate-500">Imaging</p></div>
+        <span class="font-bold text-blue-600">৳ 9000</span>
+      </div>
+      <div class="card p-5 flex items-center gap-4">
+        <span class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-2xl">💓</span>
+        <div class="flex-1"><h3 class="font-semibold text-slate-800">ECG</h3><p class="text-xs text-slate-500">Cardiac</p></div>
+        <span class="font-bold text-blue-600">৳ 300</span>
+      </div>
+      <div class="card p-5 flex items-center gap-4">
+        <span class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-2xl">🫀</span>
+        <div class="flex-1"><h3 class="font-semibold text-slate-800">Echocardiogram</h3><p class="text-xs text-slate-500">Cardiac</p></div>
+        <span class="font-bold text-blue-600">৳ 2000</span>
+      </div>
+      <div class="card p-5 flex items-center gap-4">
+        <span class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-2xl">🩸</span>
+        <div class="flex-1"><h3 class="font-semibold text-slate-800">Complete Blood Count</h3><p class="text-xs text-slate-500">Pathology</p></div>
+        <span class="font-bold text-blue-600">৳ 400</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="max-w-7xl mx-auto px-4 mt-20 grid md:grid-cols-2 gap-10 items-center">
+    <div class="hero-bg rounded-3xl text-white p-10">
+      <h2 class="text-3xl font-extrabold">Why patients choose MediCare</h2>
+      <p class="mt-3 text-blue-100">We combine experienced doctors with modern technology, so you get the right care without the hassle.</p>
+      <div class="mt-6 grid grid-cols-2 gap-4 text-center">
+        <div class="bg-white/10 rounded-2xl p-4"><div class="text-2xl font-extrabold">98%</div><div class="text-xs text-blue-100">Patient satisfaction</div></div>
+        <div class="bg-white/10 rounded-2xl p-4"><div class="text-2xl font-extrabold">10 min</div><div class="text-xs text-blue-100">Average slot time</div></div>
+      </div>
+    </div>
+    <ul class="space-y-5">
+      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">✔</span><div><h3 class="font-bold text-slate-800">Experienced specialists</h3><p class="text-sm text-slate-500">Qualified doctors across all major departments.</p></div></li>
+      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">✔</span><div><h3 class="font-bold text-slate-800">Easy online booking</h3><p class="text-sm text-slate-500">Book as a guest or with an account, for yourself or your family.</p></div></li>
+      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">✔</span><div><h3 class="font-bold text-slate-800">Modern diagnostic lab</h3><p class="text-sm text-slate-500">Digital X-ray, ultrasound, ECG, pathology and more under one roof.</p></div></li>
+      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">✔</span><div><h3 class="font-bold text-slate-800">Open 6 days a week</h3><p class="text-sm text-slate-500">Long hours so you can visit after work.</p></div></li>
+    </ul>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="max-w-7xl mx-auto px-4 mt-20">
+    <div class="text-center mb-10">
+      <span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Testimonials</span>
+      <h2 class="text-3xl font-extrabold text-slate-800 mt-1">What our patients say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      
+      <div class="card p-6">
+        <div class="text-amber-400 mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600">“Booking was so simple. I got my slot in two minutes and the doctor was on time.”</p>
+        <div class="flex items-center gap-3 mt-5"><div class="w-10 h-10 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">R</div><span class="font-semibold text-slate-800 text-sm">Rahim Uddin</span></div>
+      </div>
+      <div class="card p-6">
+        <div class="text-amber-400 mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600">“I booked for my mother from my own account. Very helpful and caring staff.”</p>
+        <div class="flex items-center gap-3 mt-5"><div class="w-10 h-10 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">S</div><span class="font-semibold text-slate-800 text-sm">Salma Akter</span></div>
+      </div>
+      <div class="card p-6">
+        <div class="text-amber-400 mb-3">★★★★★</div>
+        <p class="text-sm text-slate-600">“I don't have an account but could still book as a guest. Great experience.”</p>
+        <div class="flex items-center gap-3 mt-5"><div class="w-10 h-10 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">K</div><span class="font-semibold text-slate-800 text-sm">Karim Mia</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to action -->
+  <section class="max-w-7xl mx-auto px-4 mt-20">
+    <div class="hero-bg rounded-3xl text-white px-8 py-12 text-center">
+      <h2 class="text-3xl font-extrabold">Need to see a doctor?</h2>
+      <p class="mt-2 text-blue-100">Book online now, or call us at <b>01711-000000</b>.</p>
+      <a href="book-appointment.html" class="btn bg-white text-blue-700 hover:bg-blue-50 mt-6 px-8 py-3">Book Appointment</a>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-950 text-blue-200 mt-20">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid gap-8 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-sky-400 text-white flex items-center justify-center font-bold text-xl">+</span>
+          <span class="font-extrabold text-lg text-white">MediCare</span>
+        </div>
+        <p class="text-sm text-blue-300 max-w-sm">MediCare is a trusted diagnostic center with experienced doctors and modern equipment. Caring for your health, every day.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="doctors.html" class="hover:text-white">Our Doctors</a></li>
+          <li><a href="services.html" class="hover:text-white">Services</a></li>
+          <li><a href="book-appointment.html" class="hover:text-white">Book Appointment</a></li>
+          <li><a href="faq.html" class="hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Contact</h4>
+        <ul class="space-y-2 text-sm">
+          <li>📍 123 Health Avenue, Dhaka</li>
+          <li>📞 01711-000000</li>
+          <li>🕒 Sat - Thu: 8:00 AM - 10:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-blue-900 py-4 text-center text-xs text-blue-400">© 2026 MediCare Clinic &amp; Diagnostic Center. Training project.</div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Admin Panel | MediCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body class="bg-slate-100 text-slate-700">
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-blue-950 via-blue-900 to-blue-700 text-white transform -translate-x-full md:translate-x-0 md:static transition-transform print:hidden flex flex-col">
+    <a href="../index.html" class="flex items-center gap-2 px-5 h-16 border-b border-white/10">
+      <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-bold text-xl">+</span>
+      <span class="font-extrabold">MediCare <span class="text-blue-300 font-medium text-sm">Admin Panel</span></span>
+    </a>
+    <nav class="p-3 space-y-1 flex-1 overflow-y-auto">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏠</span>Dashboard</a>
+        <a href="appointments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📅</span>Appointments</a>
+        <a href="appointment-add.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>➕</span>Add Appointment</a>
+        <a href="doctors.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👨‍⚕️</span>Doctors</a>
+        <a href="departments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏥</span>Departments</a>
+        <a href="services.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🧪</span>Services / Tests</a>
+        <a href="users.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👥</span>Users</a>
+        <a href="messages.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>✉️</span>Messages</a>
+        <a href="reports.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📊</span>Reports</a>
+        <a href="settings.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-white/20 text-white"><span>⚙️</span>Settings</a>
+        <a href="notifications.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🔔</span>Notifications</a>
+        <a href="profile.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👤</span>My Profile</a>
+    </nav>
+    <div class="p-3 border-t border-white/10">
+      <a href="../login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <!-- Top bar -->
+    <header class="bg-white shadow-sm h-16 px-4 md:px-6 flex items-center justify-between print:hidden">
+      <div class="flex items-center gap-3">
+        <button id="sidebar-button" class="md:hidden text-2xl" aria-label="Menu">☰</button>
+        <h1 class="font-bold text-slate-800 text-lg">Settings</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="notifications.html" class="relative text-xl">🔔<span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">5</span></a>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center">C</div>
+          <div class="hidden sm:block leading-tight"><div class="text-sm font-semibold text-slate-800">Clinic Admin</div><div class="text-xs text-slate-500">Administrator</div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 md:p-6">
+
+  <form class="max-w-4xl space-y-6">
+    <div class="card p-6"><h3 class="font-bold text-slate-800 mb-4">Clinic information</h3><div class="grid sm:grid-cols-2 gap-4">
+      <div><label class="label">Clinic name</label><input type="text" class="input" value="MediCare Clinic &amp; Diagnostic Center"></div><div><label class="label">Tagline</label><input type="text" class="input" value="Caring for your health, every day"></div>
+      <div><label class="label">Clinic phone</label><input type="text" class="input" value="01711-000000"></div><div><label class="label">Opening hours</label><input type="text" class="input" value="Sat - Thu: 8:00 AM - 10:00 PM"></div>
+      <div class="sm:col-span-2"><div><label class="label">Address</label><input type="text" class="input" value="123 Health Avenue, Dhaka"></div></div>
+      <div class="sm:col-span-2"><label class="label">About text</label><textarea rows="3" class="input">MediCare is a trusted diagnostic center with experienced doctors and modern equipment.</textarea></div></div></div>
+    <div class="card p-6"><h3 class="font-bold text-slate-800 mb-4">Booking rules</h3><div class="grid sm:grid-cols-2 gap-4">
+      <div><label class="label">Default slot length (minutes)</label><input type="number" class="input" value="10"></div><div><label class="label">Days ahead a patient can book</label><input type="number" class="input" value="30"></div>
+      <div><label class="label">Max active appointments per booker</label><input type="number" class="input" value="5"></div>
+      <div><label class="label">Online booking</label><select class="input"><option>On</option><option>Off</option></select></div></div></div>
+    <button type="button" class="btn btn-primary">Save settings</button>
+  </form>
+    </main>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

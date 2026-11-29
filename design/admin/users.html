@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users - Admin Panel | MediCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body class="bg-slate-100 text-slate-700">
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-blue-950 via-blue-900 to-blue-700 text-white transform -translate-x-full md:translate-x-0 md:static transition-transform print:hidden flex flex-col">
+    <a href="../index.html" class="flex items-center gap-2 px-5 h-16 border-b border-white/10">
+      <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-bold text-xl">+</span>
+      <span class="font-extrabold">MediCare <span class="text-blue-300 font-medium text-sm">Admin Panel</span></span>
+    </a>
+    <nav class="p-3 space-y-1 flex-1 overflow-y-auto">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏠</span>Dashboard</a>
+        <a href="appointments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📅</span>Appointments</a>
+        <a href="appointment-add.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>➕</span>Add Appointment</a>
+        <a href="doctors.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👨‍⚕️</span>Doctors</a>
+        <a href="departments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏥</span>Departments</a>
+        <a href="services.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🧪</span>Services / Tests</a>
+        <a href="users.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-white/20 text-white"><span>👥</span>Users</a>
+        <a href="messages.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>✉️</span>Messages</a>
+        <a href="reports.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📊</span>Reports</a>
+        <a href="settings.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>⚙️</span>Settings</a>
+        <a href="notifications.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🔔</span>Notifications</a>
+        <a href="profile.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👤</span>My Profile</a>
+    </nav>
+    <div class="p-3 border-t border-white/10">
+      <a href="../login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <!-- Top bar -->
+    <header class="bg-white shadow-sm h-16 px-4 md:px-6 flex items-center justify-between print:hidden">
+      <div class="flex items-center gap-3">
+        <button id="sidebar-button" class="md:hidden text-2xl" aria-label="Menu">☰</button>
+        <h1 class="font-bold text-slate-800 text-lg">Users</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="notifications.html" class="relative text-xl">🔔<span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">5</span></a>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center">C</div>
+          <div class="hidden sm:block leading-tight"><div class="text-sm font-semibold text-slate-800">Clinic Admin</div><div class="text-xs text-slate-500">Administrator</div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 md:p-6">
+
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="card p-6"><h3 class="font-bold text-slate-800 mb-4">Create user / admin</h3><form class="space-y-4">
+      <div><label class="label">Full name</label><input class="input"></div>
+      <div><label class="label">Mobile number</label><input class="input" placeholder="01712345678"></div>
+      <div><label class="label">Starting password</label><input class="input"></div>
+      <div><label class="label">Role</label><select class="input"><option>User (patient)</option><option>Admin</option></select></div>
+      <button type="button" class="btn btn-primary w-full">Create user</button></form></div>
+    <div class="card lg:col-span-2 overflow-hidden"><div class="overflow-x-auto"><table class="tbl">
+      <thead><tr><th>User</th><th>Role</th><th>Appointments</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody><tr>
+        <td><div class="flex items-center gap-3"><div class="w-9 h-9 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">C</div><div><div class="font-medium text-slate-800">Clinic Admin</div><div class="text-xs text-slate-400">01700000000</div></div></div></td>
+        <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-700">admin</span></td>
+        <td>0</td>
+        <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Active</span></td>
+        <td><div class="flex flex-wrap gap-1"><button class="btn btn-outline btn-sm">History</button><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-outline btn-sm">Reset password</button></div></td>
+      </tr><tr>
+        <td><div class="flex items-center gap-3"><div class="w-9 h-9 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">R</div><div><div class="font-medium text-slate-800">Rahim Uddin</div><div class="text-xs text-slate-400">01800000001</div></div></div></td>
+        <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">user</span></td>
+        <td>3</td>
+        <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Active</span></td>
+        <td><div class="flex flex-wrap gap-1"><button class="btn btn-outline btn-sm">History</button><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-outline btn-sm">Reset password</button></div></td>
+      </tr><tr>
+        <td><div class="flex items-center gap-3"><div class="w-9 h-9 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">S</div><div><div class="font-medium text-slate-800">Salma Akter</div><div class="text-xs text-slate-400">01800000002</div></div></div></td>
+        <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">user</span></td>
+        <td>1</td>
+        <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Active</span></td>
+        <td><div class="flex flex-wrap gap-1"><button class="btn btn-outline btn-sm">History</button><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-outline btn-sm">Reset password</button></div></td>
+      </tr><tr>
+        <td><div class="flex items-center gap-3"><div class="w-9 h-9 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">N</div><div><div class="font-medium text-slate-800">Nasrin Sultana</div><div class="text-xs text-slate-400">01822222222</div></div></div></td>
+        <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">user</span></td>
+        <td>2</td>
+        <td><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-600">Inactive</span></td>
+        <td><div class="flex flex-wrap gap-1"><button class="btn btn-outline btn-sm">History</button><button class="btn btn-outline btn-sm">Edit</button><button class="btn btn-outline btn-sm">Reset password</button></div></td>
+      </tr></tbody>
+    </table></div></div>
+  </div>
+    </main>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Schedule - Admin Panel | MediCare</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/custom.css">
+</head>
+<body class="bg-slate-100 text-slate-700">
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-gradient-to-b from-blue-950 via-blue-900 to-blue-700 text-white transform -translate-x-full md:translate-x-0 md:static transition-transform print:hidden flex flex-col">
+    <a href="../index.html" class="flex items-center gap-2 px-5 h-16 border-b border-white/10">
+      <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-bold text-xl">+</span>
+      <span class="font-extrabold">MediCare <span class="text-blue-300 font-medium text-sm">Admin Panel</span></span>
+    </a>
+    <nav class="p-3 space-y-1 flex-1 overflow-y-auto">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏠</span>Dashboard</a>
+        <a href="appointments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📅</span>Appointments</a>
+        <a href="appointment-add.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>➕</span>Add Appointment</a>
+        <a href="doctors.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-white/20 text-white"><span>👨‍⚕️</span>Doctors</a>
+        <a href="departments.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🏥</span>Departments</a>
+        <a href="services.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🧪</span>Services / Tests</a>
+        <a href="users.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👥</span>Users</a>
+        <a href="messages.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>✉️</span>Messages</a>
+        <a href="reports.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>📊</span>Reports</a>
+        <a href="settings.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>⚙️</span>Settings</a>
+        <a href="notifications.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🔔</span>Notifications</a>
+        <a href="profile.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>👤</span>My Profile</a>
+    </nav>
+    <div class="p-3 border-t border-white/10">
+      <a href="../login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-blue-100 hover:bg-white/10"><span>🚪</span>Logout</a>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <!-- Top bar -->
+    <header class="bg-white shadow-sm h-16 px-4 md:px-6 flex items-center justify-between print:hidden">
+      <div class="flex items-center gap-3">
+        <button id="sidebar-button" class="md:hidden text-2xl" aria-label="Menu">☰</button>
+        <h1 class="font-bold text-slate-800 text-lg">Doctor Schedule</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="notifications.html" class="relative text-xl">🔔<span class="absolute -top-1.5 -right-2 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">5</span></a>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center">C</div>
+          <div class="hidden sm:block leading-tight"><div class="text-sm font-semibold text-slate-800">Clinic Admin</div><div class="text-xs text-slate-500">Administrator</div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 md:p-6">
+
+  <div class="card p-6 max-w-4xl">
+    <div class="flex items-center gap-4 mb-5"><div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">A</div><div><div class="font-bold text-slate-800">Dr. Anwar Hossain</div><div class="text-sm text-slate-500">Set working days, time and slot length. Default slot: 10 minutes.</div></div></div>
+    <form>
+      <div class="overflow-x-auto"><table class="tbl">
+        <thead><tr><th>Working?</th><th>Day</th><th>Start time</th><th>End time</th><th>Slot (minutes)</th></tr></thead>
+        <tbody><tr>
+          <td><input type="checkbox" class="w-4 h-4 accent-blue-600" checked></td>
+          <td class="font-medium">Saturday</td>
+          <td><input type="time" class="input" value="17:00"></td>
+          <td><input type="time" class="input" value="21:00"></td>
+          <td><input type="number" class="input w-24" value="10"></td>
+        </tr><tr>
+          <td><input type="checkbox" class="w-4 h-4 accent-blue-600" ></td>
+          <td class="font-medium">Sunday</td>
+          <td><input type="time" class="input" value="17:00"></td>
+          <td><input type="time" class="input" value="21:00"></td>
+          <td><input type="number" class="input w-24" value="10"></td>
+        </tr><tr>
+          <td><input type="checkbox" class="w-4 h-4 accent-blue-600" checked></td>
+          <td class="font-medium">Monday</td>
+          <td><input type="time" class="input" value="17:00"></td>
+          <td><input type="time" class="input" value="21:00"></td>
+          <td><input type="number" class="input w-24" value="10"></td>
+        </tr><tr>
+          <td><input type="checkbox" class="w-4 h-4 accent-blue-600" ></td>
+          <td class="font-medium">Tuesday</td>
+          <td><input type="time" class="input" value="17:00"></td>
+          <td><input type="time" class="input" value="21:00"></td>
+          <td><input type="number" class="input w-24" value="10"></td>
+        </tr><tr>
+          <td><input type="checkbox" class="w-4 h-4 accent-blue-600" checked></td>
+          <td class="font-medium">Wednesday</td>
+          <td><input type="time" class="input" value="17:00"></td>
+          <td><input type="time" class="input" value="21:00"></td>
+          <td><input type="number" class="input w-24" value="10"></td>
+        </tr><tr>
+          <td><input type="checkbox" class="w-4 h-4 accent-blue-600" ></td>
+          <td class="font-medium">Thursday</td>
+          <td><input type="time" class="input" value="17:00"></td>
+          <td><input type="time" class="input" value="21:00"></td>
+          <td><input type="number" class="input w-24" value="10"></td>
+        </tr><tr>
+          <td><input type="checkbox" class="w-4 h-4 accent-blue-600" ></td>
+          <td class="font-medium">Friday</td>
+          <td><input type="time" class="input" value="17:00"></td>
+          <td><input type="time" class="input" value="21:00"></td>
+          <td><input type="number" class="input w-24" value="10"></td>
+        </tr></tbody>
+      </table></div>
+      <div class="flex gap-3 mt-5"><button type="button" class="btn btn-primary">Save schedule</button><a href="doctors.html" class="btn btn-outline">Back</a></div>
+    </form>
+  </div>
+    </main>
+  </div>
+</div>
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
