@@ -241,6 +241,21 @@ function count_unread($user_id) {
     return $row['total'];
 }
 
+// "Mark as read" buttons on the notifications pages (user panel and admin panel).
+// Call it at the top of the page; it redirects back to notifications.php after saving.
+function handle_notification_post($user_id) {
+    if ($_SERVER['REQUEST_METHOD'] != 'POST') {
+        return;
+    }
+    if (isset($_POST['mark_all'])) {
+        db_execute('UPDATE notifications SET is_read = 1 WHERE user_id = ?', array((int) $user_id));
+    } elseif (isset($_POST['mark_id'])) {
+        // user_id in the WHERE: nobody can mark somebody else's notification
+        db_execute('UPDATE notifications SET is_read = 1 WHERE id = ? AND user_id = ?', array((int) $_POST['mark_id'], (int) $user_id));
+    }
+    redirect('notifications.php');
+}
+
 // =====================================================
 // Appointment helpers
 // =====================================================

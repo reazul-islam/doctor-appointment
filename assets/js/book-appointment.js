@@ -1,6 +1,7 @@
 // Booking page: fills the doctor list, loads time slots with fetch,
 // and shows/hides the "relation" box.
-// book-appointment.php defines these variables before loading this file:
+// Used by book-appointment.php and by admin/appointment-add.php.
+// The page defines these variables before loading this file:
 //   allDoctors, chosenDoctorId, getSlotsUrl
 
 var form = document.getElementById('booking-form');
@@ -154,7 +155,8 @@ if (form) {
     // First run when the page opens
     fillDoctors();
     loadSlots();
-    if (form.elements['booking_for'].value == 'other') {
+    // (the admin form has no "Myself / Someone else" buttons, so check first)
+    if (form.elements['booking_for'] && form.elements['booking_for'].value == 'other') {
         relationBox.classList.remove('hidden');
     }
 }

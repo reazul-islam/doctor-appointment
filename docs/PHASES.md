@@ -47,11 +47,12 @@ When converting a design page to PHP, keep its Tailwind markup and only replace 
 - [x] `time_ago()` helper in `includes/functions.php`
 
 ## Phase 6 – Admin core
-- [ ] `admin/includes/` (sidebar, header, footer)
-- [ ] `admin/dashboard.php`
-- [ ] `admin/appointments.php` (filters, confirm / complete / cancel with user notification, delete)
-- [ ] `admin/appointment-add.php` (phone / walk-in)
-- [ ] `admin/notifications.php`
+- [x] `admin/includes/` (sidebar, header, footer)
+- [x] `admin/dashboard.php`
+- [x] `admin/appointments.php` (filters, confirm / complete / cancel with user notification, delete)
+- [x] `admin/appointment-add.php` (phone / walk-in)
+- [x] `admin/notifications.php`
+- [x] Shared `includes/notification-list.php` + `handle_notification_post()` (user and admin pages use the same code)
 
 ## Phase 7 – Admin catalog
 - [ ] `admin/departments.php` (CRUD)
