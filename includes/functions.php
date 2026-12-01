@@ -349,3 +349,16 @@ function create_appointment($data, $check_limit = true) {
 
     return array('ok' => true, 'id' => $id, 'code' => $code);
 }
+
+// Emoji icon for a service category (the services table has no icon column)
+function service_icon($category) {
+    $icons = array(
+        'Imaging'   => '🩻',
+        'Cardiac'   => '💓',
+        'Pathology' => '🩸',
+    );
+    if (isset($icons[$category])) {
+        return $icons[$category];
+    }
+    return '🔬';
+}

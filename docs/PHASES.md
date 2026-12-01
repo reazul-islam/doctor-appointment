@@ -1,0 +1,71 @@
+# MediCare Clinic – Build Phases
+
+Phase 0 is done. Phases 1–9 are the remaining work. Each phase is one short session.
+We stop after every phase and wait for approval before starting the next one.
+When converting a design page to PHP, keep its Tailwind markup and only replace sample data with PHP/DB output.
+
+## Phase 0 – Groundwork (DONE)
+- [x] CLAUDE.md, docs/FEATURES.md
+- [x] database/schema.sql, config/db.php
+- [x] includes/functions.php, includes/auth.php
+- [x] Static HTML design in `design/`
+
+## Phase 1 – Setup, shared layout, Home
+- [x] Import schema.sql in XAMPP, confirm DB connection works
+- [x] `includes/header.php` (nav, mobile menu, settings-based clinic info)
+- [x] `includes/footer.php`
+- [x] `assets/js/main.js` (mobile menu toggle), `assets/css/custom.css`
+- [x] `index.php` (stats, departments, doctors, services from DB)
+- [x] `includes/doctor-card.php` (reused by doctors page in Phase 2)
+
+## Phase 2 – Public info pages
+- [ ] `about.php`, `faq.php`
+- [ ] `services.php` (category filter)
+- [ ] `departments.php`
+- [ ] `doctors.php` (department filter, name search)
+- [ ] `doctor-profile.php` (schedule display, Book button)
+- [ ] `contact.php` (saves message, notifies admins)
+
+## Phase 3 – Authentication + user layout
+- [ ] `register.php`, `login.php`, `logout.php` (mobile number only, role redirect)
+- [ ] `user/includes/` (sidebar, bell icon with unread count)
+- [ ] Basic `user/dashboard.php`
+
+## Phase 4 – Booking flow (core feature)
+- [ ] `book-appointment.php` (guest and user, Myself / Someone else, 5-booking limit)
+- [ ] `get-slots.php` (JSON endpoint) + `assets/js/book-appointment.js`
+- [ ] `booking-success.php` (booking code + clinic phone)
+- [ ] Admin notified on new booking
+
+## Phase 5 – User panel
+- [ ] Dashboard counts and next appointment
+- [ ] `user/my-appointments.php` (status filter, details, cancel + admin notification)
+- [ ] `user/notifications.php` (mark as read)
+- [ ] `user/profile.php` (edit details, change password)
+
+## Phase 6 – Admin core
+- [ ] `admin/includes/` (sidebar, header, footer)
+- [ ] `admin/dashboard.php`
+- [ ] `admin/appointments.php` (filters, confirm / complete / cancel with user notification, delete)
+- [ ] `admin/appointment-add.php` (phone / walk-in)
+- [ ] `admin/notifications.php`
+
+## Phase 7 – Admin catalog
+- [ ] `admin/departments.php` (CRUD)
+- [ ] `admin/services.php` (CRUD)
+- [ ] `admin/doctors.php` + `doctor-form.php` (CRUD, photo upload, activate)
+- [ ] `admin/doctor-schedule.php` (days, times, slot minutes)
+
+## Phase 8 – Admin people and settings
+- [ ] `admin/users.php` (create user/admin by mobile, role, activate, reset password, history)
+- [ ] `admin/messages.php`
+- [ ] `admin/reports.php` (date range, by doctor / status, print)
+- [ ] `admin/settings.php`
+- [ ] `admin/profile.php`
+
+## Phase 9 – Polish and testing
+- [ ] Test every booking rule (limit, double-booking, past dates, working days)
+- [ ] Test with JS disabled and with bad input
+- [ ] Mobile layout pass
+- [ ] Readability pass (comments, file length, no clever code)
+- [ ] README with XAMPP setup steps and demo logins
