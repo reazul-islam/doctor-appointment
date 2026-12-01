@@ -62,11 +62,13 @@ When converting a design page to PHP, keep its Tailwind markup and only replace 
 - [x] `upload_doctor_photo()` and `delete_doctor_photo()` helpers in `includes/functions.php`
 
 ## Phase 8 – Admin people and settings
-- [ ] `admin/users.php` (create user/admin by mobile, role, activate, reset password, history)
-- [ ] `admin/messages.php`
-- [ ] `admin/reports.php` (date range, by doctor / status, print)
-- [ ] `admin/settings.php`
-- [ ] `admin/profile.php`
+- [x] `admin/users.php` (create user/admin by mobile, edit, role, activate / deactivate, reset password)
+- [x] `admin/user-history.php` (appointment history of one user)
+- [x] `admin/messages.php` (mark as read, delete)
+- [x] `admin/reports.php` (date range, doctor, status, totals, by doctor, print button)
+- [x] `admin/settings.php` (clinic info + booking rules, used site-wide)
+- [x] `admin/profile.php` (own name and password)
+- [x] Print button handler in `assets/js/main.js`
 
 ## Phase 9 – Polish and testing
 - [ ] Test every booking rule (limit, double-booking, past dates, working days)

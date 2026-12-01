@@ -18,7 +18,15 @@ if (sidebarButton && sidebar) {
     });
 }
 
-// 3) Ask "Are you sure?" before a form is submitted.
+// 3) Print button (Reports page).  Usage:  <button type="button" data-print="1">Print</button>
+document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-print]');
+    if (button) {
+        window.print();
+    }
+});
+
+// 4) Ask "Are you sure?" before a form is submitted.
 //    Usage:  <form data-confirm="Delete this doctor?"> ... </form>
 document.addEventListener('submit', function (event) {
     var message = event.target.getAttribute('data-confirm');
