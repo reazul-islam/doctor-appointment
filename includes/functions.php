@@ -154,6 +154,24 @@ function format_time($time) {
     return date('h:i A', strtotime($time));
 }
 
+// "5 minutes ago", "3 hours ago", "2 days ago" ... for notifications
+function time_ago($datetime) {
+    $seconds = time() - strtotime($datetime);
+    if ($seconds < 60) {
+        return 'Just now';
+    }
+    if ($seconds < 3600) {
+        return floor($seconds / 60) . ' min ago';
+    }
+    if ($seconds < 86400) {
+        return floor($seconds / 3600) . ' hours ago';
+    }
+    if ($seconds < 604800) {
+        return floor($seconds / 86400) . ' days ago';
+    }
+    return format_date($datetime);
+}
+
 // Serial 5 -> MC-005
 function booking_code($serial_no) {
     return 'MC-' . str_pad($serial_no, 3, '0', STR_PAD_LEFT);

@@ -40,10 +40,11 @@ When converting a design page to PHP, keep its Tailwind markup and only replace 
 - [x] Admin notified on new booking (done inside `create_appointment()`)
 
 ## Phase 5 – User panel
-- [ ] Dashboard counts and next appointment
-- [ ] `user/my-appointments.php` (status filter, details, cancel + admin notification)
-- [ ] `user/notifications.php` (mark as read)
-- [ ] `user/profile.php` (edit details, change password)
+- [x] Dashboard counts, next appointment, recent appointments
+- [x] `user/my-appointments.php` (status filter, details, cancel + admin notification)
+- [x] `user/notifications.php` (mark as read, mark all as read)
+- [x] `user/profile.php` (edit details, change password)
+- [x] `time_ago()` helper in `includes/functions.php`
 
 ## Phase 6 – Admin core
 - [ ] `admin/includes/` (sidebar, header, footer)

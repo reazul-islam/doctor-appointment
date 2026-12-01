@@ -1,6 +1,5 @@
 <?php
-// User dashboard (basic version: welcome + counts).
-// Phase 5 adds the "next appointment" card and the recent appointments table.
+// User dashboard: welcome, counts, next appointment and recent appointments
 require_once '../includes/functions.php';
 require_once '../includes/auth.php';
 require_user();
@@ -19,6 +18,22 @@ $all_booked = db_select_one('SELECT COUNT(*) AS total FROM appointments WHERE us
 
 $max_active = (int) get_setting('max_active_appointments', 5);
 $used = count_active_appointments($user_id, $user['mobile']);
+
+// The closest upcoming appointment (or null when there is none)
+$next = db_select_one("SELECT appointments.*, doctors.name AS doctor_name
+    FROM appointments
+    JOIN doctors ON doctors.id = appointments.doctor_id
+    WHERE appointments.user_id = ? AND appointments.status IN ('pending','confirmed') AND appointments.appointment_date >= CURDATE()
+    ORDER BY appointments.appointment_date, appointments.appointment_time
+    LIMIT 1", array($user_id));
+
+// The 5 newest bookings
+$recent = db_select_all('SELECT appointments.*, doctors.name AS doctor_name
+    FROM appointments
+    JOIN doctors ON doctors.id = appointments.doctor_id
+    WHERE appointments.user_id = ?
+    ORDER BY appointments.id DESC
+    LIMIT 5', array($user_id));
 
 // First name only, for the greeting
 $parts = explode(' ', $user['name']);
@@ -40,6 +55,49 @@ include 'includes/header.php';
     <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl">✅</span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $completed['total']; ?></div><div class="text-sm text-slate-500">Completed</div></div></div>
     <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-2xl">❌</span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $cancelled['total']; ?></div><div class="text-sm text-slate-500">Cancelled</div></div></div>
     <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-2xl">🎟️</span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $all_booked['total']; ?></div><div class="text-sm text-slate-500">Total booked</div></div></div>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-6 mt-6">
+    <div class="card p-6">
+      <h3 class="font-bold text-slate-800 mb-4">Next appointment</h3>
+      <?php if ($next == null) { ?>
+        <p class="text-sm text-slate-500">You have no upcoming appointment.</p>
+        <a href="<?php echo url('book-appointment.php'); ?>" class="btn btn-primary btn-sm mt-4">Book now</a>
+      <?php } else { ?>
+        <div class="bg-blue-50 rounded-2xl p-5">
+          <div class="text-xs font-semibold text-blue-500 uppercase">Booking code</div>
+          <div class="text-2xl font-extrabold text-blue-700"><?php echo booking_code($next['serial_no']); ?></div>
+          <div class="mt-4 text-sm space-y-1">
+            <div>👤 <b><?php echo e($next['patient_name']); ?></b> (<?php echo ucfirst($next['relation']); ?>)</div>
+            <div>👨‍⚕️ <?php echo e($next['doctor_name']); ?></div>
+            <div>📅 <?php echo format_date($next['appointment_date']); ?> at <?php echo format_time($next['appointment_time']); ?></div>
+          </div>
+          <div class="mt-3"><?php echo status_badge($next['status']); ?></div>
+        </div>
+      <?php } ?>
+    </div>
+
+    <div class="card lg:col-span-2 overflow-hidden">
+      <div class="p-6 pb-3 flex justify-between items-center"><h3 class="font-bold text-slate-800">Recent appointments</h3><a href="my-appointments.php" class="text-sm text-blue-600 font-semibold">View all</a></div>
+      <?php if (count($recent) == 0) { ?>
+        <p class="px-6 pb-6 text-sm text-slate-500">No appointments yet.</p>
+      <?php } else { ?>
+        <div class="overflow-x-auto"><table class="tbl">
+          <thead><tr><th>Code</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <?php foreach ($recent as $row) { ?>
+              <tr>
+                <td class="font-semibold text-blue-700"><?php echo booking_code($row['serial_no']); ?></td>
+                <td><?php echo e($row['patient_name']); ?><div class="text-xs text-slate-400"><?php echo ucfirst($row['relation']); ?></div></td>
+                <td><?php echo e($row['doctor_name']); ?></td>
+                <td><?php echo format_date($row['appointment_date']); ?><div class="text-xs text-slate-400"><?php echo format_time($row['appointment_time']); ?></div></td>
+                <td><?php echo status_badge($row['status']); ?></td>
+              </tr>
+            <?php } ?>
+          </tbody>
+        </table></div>
+      <?php } ?>
+    </div>
   </div>
 
 <?php include 'includes/footer.php'; ?>
