@@ -22,6 +22,8 @@ A **training project** for students. A diagnostic center website with an online 
 - Procedural only: functions, `include`/`require`, arrays. **No classes, namespaces, traits, interfaces, Composer, or frameworks.**
 - Use `mysqli_*` procedural functions. Put repeated DB logic in small helper functions in `includes/functions.php` (e.g. `db_select_all()`, `db_select_one()`, `db_execute()`).
 - Use prepared statements through those helpers – one place, easy to explain. Don't over-engineer security (no CSRF tokens, rate limiting, etc.), but always: `password_hash()` / `password_verify()` for passwords, and `htmlspecialchars()` (via an `e()` helper) when printing user data.
+- **Read form input only with `post_value('name')`, `post_password('password')`, `get_value('search')`** (in `includes/functions.php`), never `$_POST[...]` / `$_GET[...]` directly. They return `''` when a field is missing or is not plain text, so a hand-made request can't cause warnings or crashes.
+- **New appointments are always saved through `create_appointment()`** (`includes/appointment-functions.php`). It takes a MySQL lock so two visitors can't book the same slot or get the same booking code at the same moment.
 - Sessions for login: `$_SESSION['user_id']`, `$_SESSION['role']` (`user` or `admin`).
 - **Authentication uses the mobile number only** (login, register, admin-created users). There is no email field anywhere in the system, and no email sending.
 - **Notifications are database-based** (`notifications` table + a bell icon). A helper `add_notification()` lives in `includes/functions.php`.
@@ -64,8 +66,10 @@ doctor-appointment/
 ├── includes/              # shared by public + user pages
 │   ├── header.php
 │   ├── footer.php
-│   ├── functions.php      # db helpers, e(), flash messages, redirect()
-│   └── auth.php           # require_login(), require_admin()
+│   ├── functions.php      # db helpers, e(), post_value(), flash messages, redirect()
+│   ├── appointment-functions.php   # free slots, booking limit, create_appointment()
+│   ├── auth.php           # require_login(), require_admin()
+│   └── doctor-card.php, page-hero.php, notification-list.php   # small repeated parts
 ├── assets/
 │   ├── css/custom.css
 │   ├── js/                # one small JS file per feature

@@ -37,15 +37,13 @@ if ($me != null) {
     $form['contact_mobile'] = $me['mobile'];
 }
 // Coming from a doctor card: ?doctor_id=3
-if (isset($_GET['doctor_id'])) {
-    $form['doctor_id'] = (int) $_GET['doctor_id'];
-}
+$form['doctor_id'] = (int) get_value('doctor_id');
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     foreach ($form as $key => $value) {
         if (isset($_POST[$key])) {
-            $form[$key] = trim($_POST[$key]);
+            $form[$key] = post_value($key);
         }
     }
 

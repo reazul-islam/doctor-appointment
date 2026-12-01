@@ -15,8 +15,8 @@ $mobile = '';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $mobile = trim($_POST['mobile']);
-    $password = $_POST['password'];
+    $mobile = post_value('mobile');
+    $password = post_password('password');
 
     $user = db_select_one('SELECT * FROM users WHERE mobile = ?', array($mobile));
 

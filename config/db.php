@@ -26,3 +26,7 @@ if (!$conn) {
     die('Database connection failed: ' . mysqli_connect_error());
 }
 mysqli_set_charset($conn, 'utf8mb4');
+
+// Make MySQL use the same clock as PHP (Dhaka time). Without this, CURDATE() in the SQL queries
+// could be a different day than PHP's date() when the MySQL server is set to another time zone.
+mysqli_query($conn, "SET time_zone = '" . date('P') . "'");

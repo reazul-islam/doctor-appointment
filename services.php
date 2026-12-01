@@ -9,10 +9,7 @@ $hero_text  = 'Accurate tests with modern equipment and quick reports.';
 // The categories come from the data, so new categories appear automatically
 $categories = db_select_all('SELECT DISTINCT category FROM services WHERE is_active = 1 ORDER BY category');
 
-$selected = '';
-if (isset($_GET['category'])) {
-    $selected = $_GET['category'];
-}
+$selected = get_value('category');
 
 if ($selected != '') {
     $services = db_select_all('SELECT * FROM services WHERE is_active = 1 AND category = ? ORDER BY name', array($selected));

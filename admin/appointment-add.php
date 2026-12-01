@@ -23,7 +23,7 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     foreach ($form as $key => $value) {
         if (isset($_POST[$key])) {
-            $form[$key] = trim($_POST[$key]);
+            $form[$key] = post_value($key);
         }
     }
 

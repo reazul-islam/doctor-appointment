@@ -2,10 +2,7 @@
 // One doctor:  doctor-profile.php?id=1
 require_once 'includes/functions.php';
 
-$doctor_id = 0;
-if (isset($_GET['id'])) {
-    $doctor_id = (int) $_GET['id'];
-}
+$doctor_id = (int) get_value('id');
 
 $doctor = db_select_one('SELECT doctors.*, departments.name AS department_name
     FROM doctors

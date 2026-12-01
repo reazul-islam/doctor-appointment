@@ -13,9 +13,9 @@ $error = '';
 $reset_error = '';
 
 // ---- Reset password (admin types a new one for the user) ----
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'reset_password') {
-    $id = (int) $_POST['id'];
-    $new_password = $_POST['new_password'];
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && post_value('action') == 'reset_password') {
+    $id = (int) post_value('id');
+    $new_password = post_password('new_password');
     if (strlen($new_password) < 6) {
         $reset_error = 'The new password must be at least 6 characters.';
         $form = db_select_one('SELECT * FROM users WHERE id = ?', array($id));
@@ -27,13 +27,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'reset_password'
 }
 
 // ---- Save (create or edit) ----
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
-    $form['id'] = (int) $_POST['id'];
-    $form['name'] = trim($_POST['name']);
-    $form['mobile'] = trim($_POST['mobile']);
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && post_value('action') == 'save') {
+    $form['id'] = (int) post_value('id');
+    $form['name'] = post_value('name');
+    $form['mobile'] = post_value('mobile');
     // (the role box is disabled when editing yourself, so it may be missing from the form)
     $form['role'] = 'user';
-    if (isset($_POST['role']) && $_POST['role'] == 'admin') {
+    if (post_value('role') == 'admin') {
         $form['role'] = 'admin';
     }
     // The "Active" checkbox only exists in the edit form
@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
         $error = 'Please enter a valid mobile number, like 01712345678.';
     } elseif ($same != null) {
         $error = 'This mobile number is already used by another user.';
-    } elseif ($form['id'] == 0 && strlen($_POST['password']) < 6) {
+    } elseif ($form['id'] == 0 && strlen(post_password('password')) < 6) {
         $error = 'The starting password must be at least 6 characters.';
     } elseif ($form['id'] > 0) {
         db_execute('UPDATE users SET name = ?, mobile = ?, role = ?, is_active = ? WHERE id = ?',
@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
         redirect('users.php');
     } else {
         db_insert('INSERT INTO users (name, mobile, password, role) VALUES (?, ?, ?, ?)',
-            array($form['name'], $form['mobile'], password_hash($_POST['password'], PASSWORD_DEFAULT), $form['role']));
+            array($form['name'], $form['mobile'], password_hash(post_password('password'), PASSWORD_DEFAULT), $form['role']));
         set_flash('success', 'User created. Tell the user the starting password.');
         redirect('users.php');
     }
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
 
 // ---- Edit link: fill the form with the user ----
 if ($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET['edit'])) {
-    $found = db_select_one('SELECT * FROM users WHERE id = ?', array((int) $_GET['edit']));
+    $found = db_select_one('SELECT * FROM users WHERE id = ?', array((int) get_value('edit')));
     if ($found != null) {
         $form = $found;
     }
@@ -143,7 +143,9 @@ include 'includes/header.php';
       <?php } ?>
     </div>
 
-    <div class="card lg:col-span-2 overflow-hidden"><div class="overflow-x-auto"><table class="tbl">
+    <div class="card lg:col-span-2 overflow-hidden">
+      <p class="md:hidden px-4 pt-3 text-xs text-slate-400">Swipe the table sideways to see the action buttons.</p>
+      <div class="overflow-x-auto"><table class="tbl">
       <thead><tr><th>User</th><th>Role</th><th>Appointments</th><th>Status</th><th>Actions</th></tr></thead>
       <tbody>
         <?php foreach ($users as $user) { ?>

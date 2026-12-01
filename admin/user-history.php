@@ -4,10 +4,7 @@ require_once '../includes/functions.php';
 require_once '../includes/auth.php';
 require_admin();
 
-$id = 0;
-if (isset($_GET['id'])) {
-    $id = (int) $_GET['id'];
-}
+$id = (int) get_value('id');
 $user = db_select_one('SELECT * FROM users WHERE id = ?', array($id));
 if ($user == null) {
     set_flash('error', 'User not found.');
@@ -42,7 +39,7 @@ include 'includes/header.php';
       <tbody>
         <?php foreach ($appointments as $row) { ?>
           <tr>
-            <td class="font-semibold text-blue-700"><?php echo booking_code($row['serial_no']); ?><div class="text-[11px] text-slate-400 font-normal"><?php echo date('d M Y', strtotime($row['booking_date'])); ?></div></td>
+            <td class="font-semibold text-blue-700 whitespace-nowrap"><?php echo booking_code($row['serial_no']); ?><div class="text-[11px] text-slate-400 font-normal"><?php echo date('d M Y', strtotime($row['booking_date'])); ?></div></td>
             <td>
               <div class="font-medium"><?php echo e($row['patient_name']); ?></div>
               <div class="text-xs text-slate-400"><?php echo e($row['patient_age']); ?> / <?php echo ucfirst($row['patient_gender']); ?> · <?php echo ucfirst($row['relation']); ?></div>

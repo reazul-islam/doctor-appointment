@@ -71,8 +71,9 @@ When converting a design page to PHP, keep its Tailwind markup and only replace 
 - [x] Print button handler in `assets/js/main.js`
 
 ## Phase 9 – Polish and testing
-- [ ] Test every booking rule (limit, double-booking, past dates, working days)
-- [ ] Test with JS disabled and with bad input
-- [ ] Mobile layout pass
-- [ ] Readability pass (comments, file length, no clever code)
-- [ ] README with XAMPP setup steps and demo logins
+- [x] Test every booking rule (limit, double-booking, past dates, days ahead, working days, cancelled slots, inactive doctor)
+- [x] Test with JS disabled and with bad input (hostile POST / GET sweep, HTML escaping)
+- [x] Mobile layout pass (390 px screenshots of public, user and admin pages)
+- [x] Readability pass (`post_value()` helpers, `functions.php` split, no clever code)
+- [x] README with XAMPP setup steps and demo logins
+- [x] Fixes found while testing: booking race condition (lock), MySQL time zone, missing `QUERY_STRING` on `php -S`

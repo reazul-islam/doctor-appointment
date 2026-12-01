@@ -13,10 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['cancel_id'])) {
     // The WHERE part makes sure it is MY appointment, still active and not in the past
     $changed = db_execute("UPDATE appointments SET status = 'cancelled', cancelled_by = 'user'
         WHERE id = ? AND user_id = ? AND status IN ('pending','confirmed') AND appointment_date >= CURDATE()",
-        array((int) $_POST['cancel_id'], $user_id));
+        array((int) post_value('cancel_id'), $user_id));
 
     if ($changed > 0) {
-        $row = db_select_one('SELECT serial_no, patient_name FROM appointments WHERE id = ?', array((int) $_POST['cancel_id']));
+        $row = db_select_one('SELECT serial_no, patient_name FROM appointments WHERE id = ?', array((int) post_value('cancel_id')));
         notify_admins('Appointment cancelled', booking_code($row['serial_no']) . ' for ' . $row['patient_name'] . ' was cancelled by the patient.', 'admin/appointments.php');
         set_flash('success', 'Your appointment was cancelled.');
     } else {
@@ -26,10 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['cancel_id'])) {
 }
 
 // ---- Filter ----
-$status = '';
-if (isset($_GET['status'])) {
-    $status = $_GET['status'];
-}
+$status = get_value('status');
 $allowed = array('pending', 'confirmed', 'completed', 'cancelled');
 if (!in_array($status, $allowed)) {
     $status = '';
@@ -76,12 +73,13 @@ include 'includes/header.php';
     <?php if (count($appointments) == 0) { ?>
       <p class="p-6 text-sm text-slate-500">No appointments found.</p>
     <?php } else { ?>
+    <p class="md:hidden px-4 pt-3 text-xs text-slate-400">Swipe the table sideways to see all columns and the Cancel button.</p>
     <div class="overflow-x-auto"><table class="tbl">
       <thead><tr><th>Code</th><th>Patient</th><th>Doctor</th><th>Date &amp; time</th><th>Status</th><th>Action</th></tr></thead>
       <tbody>
         <?php foreach ($appointments as $row) { ?>
           <tr>
-            <td class="font-semibold text-blue-700"><?php echo booking_code($row['serial_no']); ?><div class="text-xs text-slate-400 font-normal">booked <?php echo date('d M', strtotime($row['booking_date'])); ?></div></td>
+            <td class="font-semibold text-blue-700 whitespace-nowrap"><?php echo booking_code($row['serial_no']); ?><div class="text-xs text-slate-400 font-normal">booked <?php echo date('d M', strtotime($row['booking_date'])); ?></div></td>
             <td>
               <div class="font-medium"><?php echo e($row['patient_name']); ?></div>
               <div class="text-xs text-slate-400"><?php echo e($row['patient_age']); ?> / <?php echo ucfirst($row['patient_gender']); ?> · <?php echo ucfirst($row['relation']); ?></div>

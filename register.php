@@ -12,10 +12,10 @@ $mobile = '';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $name = trim($_POST['name']);
-    $mobile = trim($_POST['mobile']);
-    $password = $_POST['password'];
-    $confirm = $_POST['confirm_password'];
+    $name = post_value('name');
+    $mobile = post_value('mobile');
+    $password = post_password('password');
+    $confirm = post_password('confirm_password');
 
     // Server-side checks (they still work if JavaScript is turned off)
     if ($name == '' || $mobile == '' || $password == '') {

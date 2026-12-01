@@ -10,11 +10,12 @@ $page_title = 'Reports';
 // Default range: this month
 $from = date('Y-m-01');
 $to = date('Y-m-t');
-if (isset($_GET['from']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['from'])) {
-    $from = $_GET['from'];
+// A date must look like 2026-12-31, otherwise the default is used
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', get_value('from'))) {
+    $from = get_value('from');
 }
-if (isset($_GET['to']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $_GET['to'])) {
-    $to = $_GET['to'];
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', get_value('to'))) {
+    $to = get_value('to');
 }
 // If the dates are the wrong way round, swap them
 if ($from > $to) {
@@ -22,13 +23,10 @@ if ($from > $to) {
     $from = $to;
     $to = $swap;
 }
-$doctor_id = 0;
-if (isset($_GET['doctor'])) {
-    $doctor_id = (int) $_GET['doctor'];
-}
-$status = '';
-if (isset($_GET['status']) && in_array($_GET['status'], array('pending', 'confirmed', 'completed', 'cancelled'))) {
-    $status = $_GET['status'];
+$doctor_id = (int) get_value('doctor');
+$status = get_value('status');
+if (!in_array($status, array('pending', 'confirmed', 'completed', 'cancelled'))) {
+    $status = '';
 }
 
 $sql = 'SELECT appointments.*, doctors.name AS doctor_name
@@ -112,7 +110,7 @@ include 'includes/header.php';
           <tbody>
             <?php foreach ($rows as $row) { ?>
               <tr>
-                <td class="font-semibold text-blue-700"><?php echo booking_code($row['serial_no']); ?><div class="text-[11px] text-slate-400 font-normal"><?php echo date('d M', strtotime($row['booking_date'])); ?></div></td>
+                <td class="font-semibold text-blue-700 whitespace-nowrap"><?php echo booking_code($row['serial_no']); ?><div class="text-[11px] text-slate-400 font-normal"><?php echo date('d M', strtotime($row['booking_date'])); ?></div></td>
                 <td><div class="font-medium"><?php echo e($row['patient_name']); ?></div><div class="text-xs text-slate-400"><?php echo e($row['patient_age']); ?> / <?php echo ucfirst($row['patient_gender']); ?> · <?php echo ucfirst($row['relation']); ?></div></td>
                 <td><?php echo e($row['contact_mobile']); ?><?php if ($row['user_id']) { ?><div class="text-xs text-slate-400">Registered</div><?php } else { ?><div class="text-xs text-amber-600">Guest</div><?php } ?></td>
                 <td><?php echo e($row['doctor_name']); ?></td>

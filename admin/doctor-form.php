@@ -4,10 +4,7 @@ require_once '../includes/functions.php';
 require_once '../includes/auth.php';
 require_admin();
 
-$id = 0;
-if (isset($_GET['id'])) {
-    $id = (int) $_GET['id'];
-}
+$id = (int) get_value('id');
 
 $form = array(
     'id' => 0, 'department_id' => 0, 'name' => 'Dr. ', 'photo' => '', 'qualification' => '',
@@ -26,14 +23,14 @@ if ($id > 0) {
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $form['department_id'] = (int) $_POST['department_id'];
-    $form['name'] = trim($_POST['name']);
-    $form['qualification'] = trim($_POST['qualification']);
-    $form['specialization'] = trim($_POST['specialization']);
-    $form['experience_years'] = trim($_POST['experience_years']);
-    $form['fee'] = trim($_POST['fee']);
-    $form['bio'] = trim($_POST['bio']);
-    $form['is_active'] = (int) $_POST['is_active'];
+    $form['department_id'] = (int) post_value('department_id');
+    $form['name'] = post_value('name');
+    $form['qualification'] = post_value('qualification');
+    $form['specialization'] = post_value('specialization');
+    $form['experience_years'] = post_value('experience_years');
+    $form['fee'] = post_value('fee');
+    $form['bio'] = post_value('bio');
+    $form['is_active'] = (int) post_value('is_active');
 
     $department = db_select_one('SELECT id FROM departments WHERE id = ?', array($form['department_id']));
 

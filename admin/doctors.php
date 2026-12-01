@@ -7,10 +7,10 @@ require_admin();
 $page_title = 'Doctors';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id = (int) $_POST['id'];
+    $id = (int) post_value('id');
     $doctor = db_select_one('SELECT * FROM doctors WHERE id = ?', array($id));
 
-    if ($doctor != null && $_POST['action'] == 'toggle') {
+    if ($doctor != null && post_value('action') == 'toggle') {
         // 1 becomes 0, 0 becomes 1
         $new_value = 1 - $doctor['is_active'];
         db_execute('UPDATE doctors SET is_active = ? WHERE id = ?', array($new_value, $id));
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 
-    if ($doctor != null && $_POST['action'] == 'delete') {
+    if ($doctor != null && post_value('action') == 'delete') {
         // Appointments keep a link to their doctor, so a doctor with appointments cannot be deleted
         $count = db_select_one('SELECT COUNT(*) AS total FROM appointments WHERE doctor_id = ?', array($id));
         if ($count['total'] > 0) {

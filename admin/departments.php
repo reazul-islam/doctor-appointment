@@ -11,8 +11,8 @@ $form = array('id' => 0, 'name' => '', 'icon' => '', 'description' => '', 'is_ac
 $error = '';
 
 // ---- Delete ----
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'delete') {
-    $id = (int) $_POST['id'];
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && post_value('action') == 'delete') {
+    $id = (int) post_value('id');
     $count = db_select_one('SELECT COUNT(*) AS total FROM doctors WHERE department_id = ?', array($id));
     if ($count['total'] > 0) {
         set_flash('error', 'This department has doctors. Move or delete the doctors first, or make the department inactive.');
@@ -24,11 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'delete') {
 }
 
 // ---- Save (add or edit) ----
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
-    $form['id'] = (int) $_POST['id'];
-    $form['name'] = trim($_POST['name']);
-    $form['icon'] = trim($_POST['icon']);
-    $form['description'] = trim($_POST['description']);
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && post_value('action') == 'save') {
+    $form['id'] = (int) post_value('id');
+    $form['name'] = post_value('name');
+    $form['icon'] = post_value('icon');
+    $form['description'] = post_value('description');
     $form['is_active'] = 1;
     // The "Active" checkbox only exists in the edit form
     if ($form['id'] > 0 && !isset($_POST['is_active'])) {
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
 
 // ---- Edit link: fill the form with the department ----
 if ($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET['edit'])) {
-    $found = db_select_one('SELECT * FROM departments WHERE id = ?', array((int) $_GET['edit']));
+    $found = db_select_one('SELECT * FROM departments WHERE id = ?', array((int) get_value('edit')));
     if ($found != null) {
         $form = $found;
     }

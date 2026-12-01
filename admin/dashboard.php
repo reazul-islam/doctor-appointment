@@ -54,7 +54,7 @@ include 'includes/header.php';
           <tbody>
             <?php foreach ($latest as $row) { ?>
               <tr>
-                <td class="font-semibold text-blue-700"><?php echo booking_code($row['serial_no']); ?><div class="text-[11px] text-slate-400 font-normal"><?php echo date('d M', strtotime($row['booking_date'])); ?></div></td>
+                <td class="font-semibold text-blue-700 whitespace-nowrap"><?php echo booking_code($row['serial_no']); ?><div class="text-[11px] text-slate-400 font-normal"><?php echo date('d M', strtotime($row['booking_date'])); ?></div></td>
                 <td><div class="font-medium"><?php echo e($row['patient_name']); ?></div><div class="text-xs text-slate-400"><?php echo e($row['patient_age']); ?> / <?php echo ucfirst($row['patient_gender']); ?> · <?php echo ucfirst($row['relation']); ?></div></td>
                 <td><?php echo e($row['contact_mobile']); ?><?php if ($row['user_id']) { ?><div class="text-xs text-slate-400">Registered</div><?php } else { ?><div class="text-xs text-amber-600">Guest</div><?php } ?></td>
                 <td><?php echo e($row['doctor_name']); ?></td>

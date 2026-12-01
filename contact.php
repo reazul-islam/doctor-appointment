@@ -22,10 +22,10 @@ if (is_logged_in()) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $name    = trim($_POST['name']);
-    $mobile  = trim($_POST['mobile']);
-    $subject = trim($_POST['subject']);
-    $message = trim($_POST['message']);
+    $name    = post_value('name');
+    $mobile  = post_value('mobile');
+    $subject = post_value('subject');
+    $message = post_value('message');
 
     // Simple checks (the server must not trust the browser)
     if ($name == '' || $mobile == '' || $message == '') {

@@ -6,14 +6,8 @@ $page_title = 'Doctors';
 $hero_title = 'Our Doctors';
 $hero_text  = 'Find the right specialist and book your visit online.';
 
-$search = '';
-if (isset($_GET['search'])) {
-    $search = trim($_GET['search']);
-}
-$department_id = 0;
-if (isset($_GET['department'])) {
-    $department_id = (int) $_GET['department'];
-}
+$search = get_value('search');
+$department_id = (int) get_value('department');
 
 // Build the query step by step (easy to read for beginners)
 $sql = 'SELECT doctors.*, departments.name AS department_name

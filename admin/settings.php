@@ -20,13 +20,13 @@ foreach (array_merge($text_keys, $number_keys, array('booking_enabled')) as $key
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     foreach ($text_keys as $key) {
-        $values[$key] = trim($_POST[$key]);
+        $values[$key] = post_value($key);
     }
     foreach ($number_keys as $key) {
-        $values[$key] = trim($_POST[$key]);
+        $values[$key] = post_value($key);
     }
     $values['booking_enabled'] = '0';
-    if ($_POST['booking_enabled'] == '1') {
+    if (post_value('booking_enabled') == '1') {
         $values['booking_enabled'] = '1';
     }
 

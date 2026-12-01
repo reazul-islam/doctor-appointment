@@ -87,7 +87,7 @@ include 'includes/header.php';
           <tbody>
             <?php foreach ($recent as $row) { ?>
               <tr>
-                <td class="font-semibold text-blue-700"><?php echo booking_code($row['serial_no']); ?></td>
+                <td class="font-semibold text-blue-700 whitespace-nowrap"><?php echo booking_code($row['serial_no']); ?></td>
                 <td><?php echo e($row['patient_name']); ?><div class="text-xs text-slate-400"><?php echo ucfirst($row['relation']); ?></div></td>
                 <td><?php echo e($row['doctor_name']); ?></td>
                 <td><?php echo format_date($row['appointment_date']); ?><div class="text-xs text-slate-400"><?php echo format_time($row['appointment_time']); ?></div></td>

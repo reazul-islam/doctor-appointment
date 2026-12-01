@@ -13,16 +13,17 @@ $password_error = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
-    if ($_POST['action'] == 'profile') {
-        $name = trim($_POST['name']);
-        $address = trim($_POST['address']);
-        $gender = $_POST['gender'];
+    if (post_value('action') == 'profile') {
+        $name = post_value('name');
+        $address = post_value('address');
+        $gender = post_value('gender');
         if (!in_array($gender, array('male', 'female', 'other'))) {
             $gender = null;
         }
         $age = null;
-        if (is_numeric($_POST['age']) && $_POST['age'] >= 0 && $_POST['age'] <= 120) {
-            $age = (int) $_POST['age'];
+        $age_text = post_value('age');
+        if (is_numeric($age_text) && $age_text >= 0 && $age_text <= 120) {
+            $age = (int) $age_text;
         }
 
         if ($name == '') {
@@ -35,17 +36,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 
-    if ($_POST['action'] == 'password') {
+    if (post_value('action') == 'password') {
         $me = db_select_one('SELECT password FROM users WHERE id = ?', array($user_id));
 
-        if (!password_verify($_POST['current_password'], $me['password'])) {
+        if (!password_verify(post_password('current_password'), $me['password'])) {
             $password_error = 'Your current password is wrong.';
-        } elseif (strlen($_POST['new_password']) < 6) {
+        } elseif (strlen(post_password('new_password')) < 6) {
             $password_error = 'The new password must be at least 6 characters.';
-        } elseif ($_POST['new_password'] != $_POST['confirm_password']) {
+        } elseif (post_password('new_password') != post_password('confirm_password')) {
             $password_error = 'The two new passwords do not match.';
         } else {
-            $hash = password_hash($_POST['new_password'], PASSWORD_DEFAULT);
+            $hash = password_hash(post_password('new_password'), PASSWORD_DEFAULT);
             db_execute('UPDATE users SET password = ? WHERE id = ?', array($hash, $user_id));
             set_flash('success', 'Your password was changed.');
             redirect('profile.php');

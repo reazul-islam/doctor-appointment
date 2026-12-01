@@ -6,14 +6,8 @@ require_once 'includes/functions.php';
 
 header('Content-Type: application/json');
 
-$doctor_id = 0;
-if (isset($_GET['doctor_id'])) {
-    $doctor_id = (int) $_GET['doctor_id'];
-}
-$date = '';
-if (isset($_GET['date'])) {
-    $date = $_GET['date'];
-}
+$doctor_id = (int) get_value('doctor_id');
+$date = get_value('date');
 
 // A short text like "Sat 05:00 PM - 09:00 PM, Mon 05:00 PM - 09:00 PM"
 $schedule_text = '';

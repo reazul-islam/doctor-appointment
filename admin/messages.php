@@ -7,11 +7,11 @@ require_admin();
 $page_title = 'Messages';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id = (int) $_POST['id'];
-    if ($_POST['action'] == 'read') {
+    $id = (int) post_value('id');
+    if (post_value('action') == 'read') {
         db_execute('UPDATE contact_messages SET is_read = 1 WHERE id = ?', array($id));
     }
-    if ($_POST['action'] == 'delete') {
+    if (post_value('action') == 'delete') {
         db_execute('DELETE FROM contact_messages WHERE id = ?', array($id));
         set_flash('success', 'Message deleted.');
     }

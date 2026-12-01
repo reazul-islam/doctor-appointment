@@ -10,19 +10,19 @@ $form = array('id' => 0, 'name' => '', 'category' => '', 'price' => '', 'descrip
 $error = '';
 
 // ---- Delete ----
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'delete') {
-    db_execute('DELETE FROM services WHERE id = ?', array((int) $_POST['id']));
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && post_value('action') == 'delete') {
+    db_execute('DELETE FROM services WHERE id = ?', array((int) post_value('id')));
     set_flash('success', 'Service deleted.');
     redirect('services.php');
 }
 
 // ---- Save (add or edit) ----
-if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
-    $form['id'] = (int) $_POST['id'];
-    $form['name'] = trim($_POST['name']);
-    $form['category'] = trim($_POST['category']);
-    $form['price'] = trim($_POST['price']);
-    $form['description'] = trim($_POST['description']);
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && post_value('action') == 'save') {
+    $form['id'] = (int) post_value('id');
+    $form['name'] = post_value('name');
+    $form['category'] = post_value('category');
+    $form['price'] = post_value('price');
+    $form['description'] = post_value('description');
     $form['is_active'] = 1;
     // The "Active" checkbox only exists in the edit form
     if ($form['id'] > 0 && !isset($_POST['is_active'])) {
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
 
 // ---- Edit link: fill the form with the service ----
 if ($_SERVER['REQUEST_METHOD'] == 'GET' && isset($_GET['edit'])) {
-    $found = db_select_one('SELECT * FROM services WHERE id = ?', array((int) $_GET['edit']));
+    $found = db_select_one('SELECT * FROM services WHERE id = ?', array((int) get_value('edit')));
     if ($found != null) {
         $form = $found;
     }

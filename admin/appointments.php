@@ -13,7 +13,7 @@ function action_button($id, $action, $label, $style, $confirm) {
     if ($confirm != '') {
         $attribute = ' data-confirm="' . e($confirm) . '"';
     }
-    return '<form method="post" action="appointments.php?' . e($_SERVER['QUERY_STRING']) . '"' . $attribute . '>'
+    return '<form method="post" action="appointments.php?' . e(current_query_string()) . '"' . $attribute . '>'
         . '<input type="hidden" name="id" value="' . (int) $id . '">'
         . '<input type="hidden" name="action" value="' . $action . '">'
         . '<button type="submit" class="btn ' . $style . ' btn-sm">' . $label . '</button>'
@@ -22,8 +22,8 @@ function action_button($id, $action, $label, $style, $confirm) {
 
 // ---- Actions (form POST). After saving we come back to the same filtered list. ----
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $id = (int) $_POST['id'];
-    $action = $_POST['action'];
+    $id = (int) post_value('id');
+    $action = post_value('action');
 
     $row = db_select_one('SELECT * FROM appointments WHERE id = ?', array($id));
     if ($row != null) {
@@ -56,25 +56,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             set_flash('error', 'This change is not possible for the current status.');
         }
     }
-    redirect('appointments.php?' . $_SERVER['QUERY_STRING']);
+    redirect('appointments.php?' . current_query_string());
 }
 
 // ---- Filters ----
-$search = '';
-if (isset($_GET['search'])) {
-    $search = trim($_GET['search']);
+$search = get_value('search');
+$date = get_value('date');
+$doctor_id = (int) get_value('doctor');
+$status = get_value('status');
+if (!in_array($status, array('pending', 'confirmed', 'completed', 'cancelled'))) {
+    $status = '';
 }
-$date = '';
-if (isset($_GET['date'])) {
-    $date = $_GET['date'];
-}
-$doctor_id = 0;
-if (isset($_GET['doctor'])) {
-    $doctor_id = (int) $_GET['doctor'];
-}
-$status = '';
-if (isset($_GET['status']) && in_array($_GET['status'], array('pending', 'confirmed', 'completed', 'cancelled'))) {
-    $status = $_GET['status'];
+// A date must look like 2026-12-31, otherwise it is ignored
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+    $date = '';
 }
 
 $sql = 'SELECT appointments.*, doctors.name AS doctor_name
@@ -151,12 +146,13 @@ include 'includes/header.php';
     <?php if (count($appointments) == 0) { ?>
       <p class="p-6 text-sm text-slate-500">No appointments found.</p>
     <?php } else { ?>
+    <p class="md:hidden px-4 pt-3 text-xs text-slate-400">Swipe the table sideways to see all columns and the action buttons.</p>
     <div class="overflow-x-auto"><table class="tbl">
       <thead><tr><th>Code</th><th>Patient</th><th>Contact</th><th>Doctor</th><th>Date &amp; time</th><th>Status</th><th>Actions</th></tr></thead>
       <tbody>
         <?php foreach ($appointments as $row) { ?>
           <tr>
-            <td class="font-semibold text-blue-700"><?php echo booking_code($row['serial_no']); ?><div class="text-[11px] text-slate-400 font-normal"><?php echo date('d M', strtotime($row['booking_date'])); ?></div></td>
+            <td class="font-semibold text-blue-700 whitespace-nowrap"><?php echo booking_code($row['serial_no']); ?><div class="text-[11px] text-slate-400 font-normal"><?php echo date('d M', strtotime($row['booking_date'])); ?></div></td>
             <td>
               <div class="font-medium"><?php echo e($row['patient_name']); ?></div>
               <div class="text-xs text-slate-400"><?php echo e($row['patient_age']); ?> / <?php echo ucfirst($row['patient_gender']); ?> · <?php echo ucfirst($row['relation']); ?></div>

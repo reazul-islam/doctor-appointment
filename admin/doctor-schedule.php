@@ -5,10 +5,7 @@ require_once '../includes/functions.php';
 require_once '../includes/auth.php';
 require_admin();
 
-$doctor_id = 0;
-if (isset($_GET['doctor_id'])) {
-    $doctor_id = (int) $_GET['doctor_id'];
-}
+$doctor_id = (int) get_value('doctor_id');
 $doctor = db_select_one('SELECT * FROM doctors WHERE id = ?', array($doctor_id));
 if ($doctor == null) {
     set_flash('error', 'Doctor not found.');
@@ -45,12 +42,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Read the form, then check every working day before saving anything
     foreach ($day_order as $day) {
         $days[$day]['working'] = 0;
-        if (isset($_POST['working'][$day])) {
+        if (post_list_value('working', $day) != '') {
             $days[$day]['working'] = 1;
         }
-        $days[$day]['start'] = $_POST['start'][$day];
-        $days[$day]['end'] = $_POST['end'][$day];
-        $days[$day]['slot'] = $_POST['slot'][$day];
+        $days[$day]['start'] = post_list_value('start', $day);
+        $days[$day]['end'] = post_list_value('end', $day);
+        $days[$day]['slot'] = post_list_value('slot', $day);
 
         if ($days[$day]['working'] == 1) {
             if (!preg_match('/^\d{2}:\d{2}$/', $days[$day]['start']) || !preg_match('/^\d{2}:\d{2}$/', $days[$day]['end'])) {
