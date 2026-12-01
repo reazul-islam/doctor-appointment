@@ -34,10 +34,10 @@ When converting a design page to PHP, keep its Tailwind markup and only replace 
 - [x] Basic `user/dashboard.php` (welcome + counts; next appointment and recent table come in Phase 5)
 
 ## Phase 4 – Booking flow (core feature)
-- [ ] `book-appointment.php` (guest and user, Myself / Someone else, 5-booking limit)
-- [ ] `get-slots.php` (JSON endpoint) + `assets/js/book-appointment.js`
-- [ ] `booking-success.php` (booking code + clinic phone)
-- [ ] Admin notified on new booking
+- [x] `book-appointment.php` (guest and user, Myself / Someone else, 5-booking limit)
+- [x] `get-slots.php` (JSON endpoint) + `assets/js/book-appointment.js`
+- [x] `booking-success.php` (booking code + clinic phone)
+- [x] Admin notified on new booking (done inside `create_appointment()`)
 
 ## Phase 5 – User panel
 - [ ] Dashboard counts and next appointment
