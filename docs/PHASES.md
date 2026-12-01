@@ -55,10 +55,11 @@ When converting a design page to PHP, keep its Tailwind markup and only replace 
 - [x] Shared `includes/notification-list.php` + `handle_notification_post()` (user and admin pages use the same code)
 
 ## Phase 7 – Admin catalog
-- [ ] `admin/departments.php` (CRUD)
-- [ ] `admin/services.php` (CRUD)
-- [ ] `admin/doctors.php` + `doctor-form.php` (CRUD, photo upload, activate)
-- [ ] `admin/doctor-schedule.php` (days, times, slot minutes)
+- [x] `admin/departments.php` (CRUD)
+- [x] `admin/services.php` (CRUD)
+- [x] `admin/doctors.php` + `doctor-form.php` (CRUD, photo upload, activate / deactivate)
+- [x] `admin/doctor-schedule.php` (days, times, slot minutes)
+- [x] `upload_doctor_photo()` and `delete_doctor_photo()` helpers in `includes/functions.php`
 
 ## Phase 8 – Admin people and settings
 - [ ] `admin/users.php` (create user/admin by mobile, role, activate, reset password, history)

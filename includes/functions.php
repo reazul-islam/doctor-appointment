@@ -205,6 +205,46 @@ function doctor_avatar($doctor, $size_classes = 'w-16 h-16 text-xl') {
     return '<div class="' . $size_classes . ' rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">' . $initials . '</div>';
 }
 
+// Save an uploaded doctor photo into assets/images/doctors/
+// $file is the entry from $_FILES (for example $_FILES['photo']).
+// Returns array('ok' => true, 'name' => 'file name')  or  array('ok' => false, 'error' => '...')
+function upload_doctor_photo($file) {
+    if ($file['error'] != UPLOAD_ERR_OK) {
+        return array('ok' => false, 'error' => 'The photo could not be uploaded. Please try again.');
+    }
+    if ($file['size'] > 2 * 1024 * 1024) {
+        return array('ok' => false, 'error' => 'The photo is too big. Maximum size is 2 MB.');
+    }
+
+    // Look at the real file, not only its name: it must be a JPG, PNG or WEBP image
+    $info = getimagesize($file['tmp_name']);
+    $types = array(IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp');
+    if ($info === false || !isset($types[$info[2]])) {
+        return array('ok' => false, 'error' => 'The photo must be a JPG, PNG or WEBP image.');
+    }
+
+    $folder = __DIR__ . '/../assets/images/doctors';
+    if (!is_dir($folder)) {
+        mkdir($folder, 0777, true);
+    }
+    $name = 'doctor-' . time() . '-' . rand(1000, 9999) . '.' . $types[$info[2]];
+    if (!move_uploaded_file($file['tmp_name'], $folder . '/' . $name)) {
+        return array('ok' => false, 'error' => 'The photo could not be saved on the server.');
+    }
+    return array('ok' => true, 'name' => $name);
+}
+
+// Remove a doctor photo file (used when a photo is replaced or a doctor is deleted)
+function delete_doctor_photo($name) {
+    if ($name == '') {
+        return;
+    }
+    $path = __DIR__ . '/../assets/images/doctors/' . basename($name);
+    if (file_exists($path)) {
+        unlink($path);
+    }
+}
+
 // Is this menu link the current page?
 function is_current($file) {
     return basename($_SERVER['PHP_SELF']) == $file;
