@@ -22,9 +22,9 @@
       <div>
         <h4 class="font-semibold text-white mb-3">Contact</h4>
         <ul class="space-y-2 text-sm">
-          <li>📍 <?php echo e(get_setting('clinic_address')); ?></li>
-          <li>📞 <?php echo e(get_setting('clinic_phone')); ?></li>
-          <li>🕒 <?php echo e(get_setting('opening_hours')); ?></li>
+          <li><i class="icofont-location-pin"></i> <?php echo e(get_setting('clinic_address')); ?></li>
+          <li><i class="icofont-phone"></i> <?php echo e(get_setting('clinic_phone')); ?></li>
+          <li><i class="icofont-clock-time"></i> <?php echo e(get_setting('opening_hours')); ?></li>
         </ul>
       </div>
     </div>

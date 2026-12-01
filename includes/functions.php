@@ -257,7 +257,8 @@ function panel_link($file, $icon, $label) {
     } else {
         $style = 'text-blue-100 hover:bg-white/10';
     }
-    return '<a href="' . $file . '" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium ' . $style . '"><span>' . $icon . '</span>' . $label . '</a>';
+    // $icon is an IcoFont class name, like 'icofont-home'
+    return '<a href="' . $file . '" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium ' . $style . '"><i class="' . $icon . ' text-lg"></i>' . $label . '</a>';
 }
 
 // =====================================================
@@ -423,15 +424,26 @@ function create_appointment($data, $check_limit = true) {
     return array('ok' => true, 'id' => $id, 'code' => $code);
 }
 
-// Emoji icon for a service category (the services table has no icon column)
+// IcoFont icon for a service category (the services table has no icon column).
+// All icon names: https://icofont.com/icons
 function service_icon($category) {
     $icons = array(
-        'Imaging'   => '🩻',
-        'Cardiac'   => '💓',
-        'Pathology' => '🩸',
+        'Imaging'   => 'icofont-xray',
+        'Cardiac'   => 'icofont-heart-beat',
+        'Pathology' => 'icofont-blood-drop',
     );
+    $class = 'icofont-microscope';
     if (isset($icons[$category])) {
-        return $icons[$category];
+        $class = $icons[$category];
     }
-    return '🔬';
+    return '<i class="' . $class . '"></i>';
+}
+
+// IcoFont icon of a department. The departments table stores the class name, like "icofont-heart-beat".
+// If the value is empty or not an IcoFont name (for example an old emoji), a hospital icon is shown.
+function department_icon($icon) {
+    if (!preg_match('/^icofont-[a-z0-9-]+$/', $icon)) {
+        $icon = 'icofont-hospital';
+    }
+    return '<i class="' . $icon . '"></i>';
 }

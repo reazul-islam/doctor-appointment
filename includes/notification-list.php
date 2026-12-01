@@ -5,7 +5,7 @@
   <div class="max-w-3xl">
     <?php if ($unread > 0) { ?>
       <form method="post" action="notifications.php" class="mb-4">
-        <button type="submit" name="mark_all" value="1" class="btn btn-outline btn-sm">✓ Mark all as read (<?php echo $unread; ?>)</button>
+        <button type="submit" name="mark_all" value="1" class="btn btn-outline btn-sm"><i class="icofont-check"></i> Mark all as read (<?php echo $unread; ?>)</button>
       </form>
     <?php } ?>
 
@@ -17,7 +17,7 @@
       <?php foreach ($notifications as $item) { ?>
         <?php if ($item['is_read'] == 0) { $style = 'border-l-4 border-l-blue-500 bg-blue-50/40'; } else { $style = ''; } ?>
         <div class="card p-4 flex gap-4 <?php echo $style; ?>">
-          <span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 flex items-center justify-center">🔔</span>
+          <span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="icofont-notification"></i></span>
           <div class="flex-1">
             <div class="font-semibold text-slate-800 text-sm">
               <?php echo e($item['title']); ?>

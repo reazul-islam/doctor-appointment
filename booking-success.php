@@ -23,7 +23,7 @@ include 'includes/header.php';
 
   <section class="max-w-xl mx-auto px-4 mt-14">
     <div class="card p-8 text-center">
-      <div class="w-20 h-20 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center text-4xl">✓</div>
+      <div class="w-20 h-20 mx-auto rounded-full bg-green-100 text-green-600 flex items-center justify-center text-4xl"><i class="icofont-check"></i></div>
       <h1 class="text-2xl font-extrabold text-slate-800 mt-5">Appointment Booked!</h1>
       <p class="text-slate-500 text-sm mt-1">Please save your booking code.</p>
       <div class="mt-6 bg-blue-50 border-2 border-dashed border-blue-300 rounded-2xl py-5">
@@ -38,7 +38,7 @@ include 'includes/header.php';
         <div class="flex justify-between py-2"><dt class="text-slate-500">Status</dt><dd><?php echo status_badge($appointment['status']); ?></dd></div>
       </dl>
       <div class="mt-6 bg-amber-50 text-amber-800 text-sm rounded-xl px-4 py-3 text-left">
-        📞 To change or cancel, please call the clinic at <b><?php echo e(get_setting('clinic_phone')); ?></b> and mention your booking code.
+        <i class="icofont-phone"></i> To change or cancel, please call the clinic at <b><?php echo e(get_setting('clinic_phone')); ?></b> and mention your booking code.
       </div>
       <div class="flex gap-3 justify-center mt-6">
         <a href="<?php echo url('index.php'); ?>" class="btn btn-outline">Back to Home</a>

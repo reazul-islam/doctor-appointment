@@ -10,6 +10,7 @@ A **training project** for students. A diagnostic center website with an online 
 |------------|---------------------------------------------------------|
 | Markup     | HTML5                                                   |
 | Styling    | Tailwind CSS via CDN (`<script src="https://cdn.tailwindcss.com">`), no build step |
+| Icons      | IcoFont via CDN (`<i class="icofont-heart-beat"></i>`, names at https://icofont.com/icons). **No emoji as icons.** Department icons are stored as class names in `departments.icon` |
 | Scripting  | Vanilla JavaScript (no jQuery, no frameworks, no npm)   |
 | Backend    | Raw PHP, **procedural only – no classes/OOP**           |
 | Database   | MySQL/MariaDB using `mysqli` **procedural** functions (not PDO, since PDO is OOP) |

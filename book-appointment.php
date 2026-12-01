@@ -103,11 +103,11 @@ include 'includes/page-hero.php';
   <section class="max-w-4xl mx-auto px-4 mt-10">
     <?php if ($me != null) { ?>
       <div class="bg-blue-50 border border-blue-200 text-blue-800 text-sm rounded-xl px-4 py-3 mb-6">
-        💡 Your details are filled in automatically. <b>You have used <?php echo $used; ?> of <?php echo $max_active; ?></b> active bookings.
+        <i class="icofont-light-bulb"></i> Your details are filled in automatically. <b>You have used <?php echo $used; ?> of <?php echo $max_active; ?></b> active bookings.
       </div>
     <?php } else { ?>
       <div class="bg-blue-50 border border-blue-200 text-blue-800 text-sm rounded-xl px-4 py-3 mb-6">
-        💡 Booking as a guest. <a href="<?php echo url('login.php'); ?>" class="font-semibold underline">Log in</a> to track and cancel your appointments. Maximum <?php echo $max_active; ?> active bookings per mobile number.
+        <i class="icofont-light-bulb"></i> Booking as a guest. <a href="<?php echo url('login.php'); ?>" class="font-semibold underline">Log in</a> to track and cancel your appointments. Maximum <?php echo $max_active; ?> active bookings per mobile number.
       </div>
     <?php } ?>
 
@@ -159,8 +159,8 @@ include 'includes/page-hero.php';
         <h2 class="font-bold text-slate-800 mb-4 flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-blue-600 text-white text-sm flex items-center justify-center">3</span> Patient details</h2>
         <label class="label">Who is this appointment for?</label>
         <div class="flex gap-3 mb-4">
-          <label class="cursor-pointer"><input type="radio" name="booking_for" value="self" class="peer sr-only" <?php if ($form['booking_for'] == 'self') { echo 'checked'; } ?>><span class="block px-5 py-2 rounded-xl border border-slate-300 text-sm font-medium peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600">👤 Myself</span></label>
-          <label class="cursor-pointer"><input type="radio" name="booking_for" value="other" class="peer sr-only" <?php if ($form['booking_for'] == 'other') { echo 'checked'; } ?>><span class="block px-5 py-2 rounded-xl border border-slate-300 text-sm font-medium peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600">👨‍👩‍👧 Someone else</span></label>
+          <label class="cursor-pointer"><input type="radio" name="booking_for" value="self" class="peer sr-only" <?php if ($form['booking_for'] == 'self') { echo 'checked'; } ?>><span class="block px-5 py-2 rounded-xl border border-slate-300 text-sm font-medium peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600"><i class="icofont-user"></i> Myself</span></label>
+          <label class="cursor-pointer"><input type="radio" name="booking_for" value="other" class="peer sr-only" <?php if ($form['booking_for'] == 'other') { echo 'checked'; } ?>><span class="block px-5 py-2 rounded-xl border border-slate-300 text-sm font-medium peer-checked:bg-blue-600 peer-checked:text-white peer-checked:border-blue-600"><i class="icofont-users"></i> Someone else</span></label>
         </div>
         <div id="relation-box" class="hidden mb-4 max-w-xs">
           <label class="label">Relation with patient</label>
@@ -185,11 +185,11 @@ include 'includes/page-hero.php';
           <div><label class="label">Contact mobile</label><input name="contact_mobile" value="<?php echo e($form['contact_mobile']); ?>" class="input" placeholder="01712345678" required></div>
           <div class="sm:col-span-3"><label class="label">Reason / symptoms</label><textarea name="reason" rows="3" class="input" placeholder="Briefly describe the problem..."><?php echo e($form['reason']); ?></textarea></div>
         </div>
-        <p class="text-xs text-slate-500 mt-3">📞 The clinic will call the contact mobile number if needed.</p>
+        <p class="text-xs text-slate-500 mt-3"><i class="icofont-phone"></i> The clinic will call the contact mobile number if needed.</p>
       </div>
 
       <div class="flex justify-end">
-        <button type="submit" class="btn btn-primary px-8 py-3">Confirm Booking →</button>
+        <button type="submit" class="btn btn-primary px-8 py-3">Confirm Booking <i class="icofont-simple-right"></i></button>
       </div>
     </form>
 

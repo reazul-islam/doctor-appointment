@@ -35,8 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && $_POST['action'] == 'save') {
         $form['is_active'] = 0;
     }
 
+    // The icon is an IcoFont class name, like icofont-heart-beat (empty is allowed)
     if ($form['name'] == '') {
         $error = 'Please enter the department name.';
+    } elseif ($form['icon'] != '' && !preg_match('/^icofont-[a-z0-9-]+$/', $form['icon'])) {
+        $error = 'The icon must be an IcoFont name like icofont-heart-beat. Find names at icofont.com/icons.';
     } elseif ($form['id'] > 0) {
         db_execute('UPDATE departments SET name = ?, icon = ?, description = ?, is_active = ? WHERE id = ?',
             array($form['name'], $form['icon'], $form['description'], $form['is_active'], $form['id']));
@@ -81,7 +84,11 @@ include 'includes/header.php';
         <input type="hidden" name="action" value="save">
         <input type="hidden" name="id" value="<?php echo (int) $form['id']; ?>">
         <div><label class="label">Name</label><input name="name" value="<?php echo e($form['name']); ?>" class="input" required></div>
-        <div><label class="label">Icon (emoji)</label><input name="icon" value="<?php echo e($form['icon']); ?>" class="input" placeholder="🩺"></div>
+        <div>
+          <label class="label">Icon (IcoFont name)</label>
+          <input name="icon" value="<?php echo e($form['icon']); ?>" class="input" placeholder="icofont-stethoscope-alt">
+          <p class="text-xs text-slate-400 mt-1">Pick a name from <a href="https://icofont.com/icons" target="_blank" class="text-blue-600 underline">icofont.com/icons</a>, for example icofont-heart-beat.</p>
+        </div>
         <div><label class="label">Description</label><textarea name="description" rows="3" class="input"><?php echo e($form['description']); ?></textarea></div>
         <?php if ($form['id'] > 0) { ?>
           <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" value="1" class="w-4 h-4 accent-blue-600" <?php if ($form['is_active'] == 1) { echo 'checked'; } ?>> Active (shown on the website)</label>
@@ -99,7 +106,7 @@ include 'includes/header.php';
         <tbody>
           <?php foreach ($departments as $department) { ?>
             <tr>
-              <td><span class="text-xl mr-2"><?php echo e($department['icon']); ?></span><b><?php echo e($department['name']); ?></b><div class="text-xs text-slate-400 ml-8"><?php echo e($department['description']); ?></div></td>
+              <td><span class="text-xl mr-2 text-blue-600"><?php echo department_icon($department['icon']); ?></span><b><?php echo e($department['name']); ?></b><div class="text-xs text-slate-400 ml-8"><?php echo e($department['description']); ?></div></td>
               <td><?php echo $department['doctor_count']; ?></td>
               <td>
                 <?php if ($department['is_active'] == 1) { ?>

@@ -30,11 +30,11 @@ include 'includes/header.php';
     <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-sky-300/10 rounded-full"></div>
     <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center relative">
       <div>
-        <span class="inline-block bg-white/15 text-blue-50 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">✨ <?php echo e(get_setting('clinic_tagline')); ?></span>
+        <span class="inline-block bg-white/15 text-blue-50 text-xs font-semibold px-3 py-1.5 rounded-full mb-5"><i class="icofont-star"></i> <?php echo e(get_setting('clinic_tagline')); ?></span>
         <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Your Health, <br><span class="text-sky-300">Our Priority.</span></h1>
         <p class="mt-5 text-blue-100 text-lg max-w-lg">Book an appointment with expert doctors in minutes. Modern diagnostic tests, friendly care, and no waiting in line.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="<?php echo url('book-appointment.php'); ?>" class="btn bg-white text-blue-700 hover:bg-blue-50 px-6 py-3 shadow-lg">📅 Book Appointment</a>
+          <a href="<?php echo url('book-appointment.php'); ?>" class="btn bg-white text-blue-700 hover:bg-blue-50 px-6 py-3 shadow-lg"><i class="icofont-calendar"></i> Book Appointment</a>
           <a href="<?php echo url('doctors.php'); ?>" class="btn border border-white/40 text-white hover:bg-white/10 px-6 py-3">Find a Doctor</a>
         </div>
         <p class="mt-6 text-sm text-blue-200">No account needed — you can book as a guest.</p>
@@ -55,7 +55,7 @@ include 'includes/header.php';
             <span class="py-2 text-center rounded-lg bg-blue-50 text-blue-700">05:40 PM</span>
             <span class="py-2 text-center rounded-lg bg-blue-50 text-blue-700">05:50 PM</span>
           </div>
-          <div class="mt-5 bg-green-50 text-green-700 text-sm font-medium rounded-xl px-4 py-3">✅ Booking code: MC-014</div>
+          <div class="mt-5 bg-green-50 text-green-700 text-sm font-medium rounded-xl px-4 py-3"><i class="icofont-check-circled"></i> Booking code: MC-014</div>
         </div>
       </div>
     </div>
@@ -80,7 +80,7 @@ include 'includes/header.php';
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <?php foreach ($departments as $department) { ?>
         <a href="<?php echo url('doctors.php?department=' . $department['id']); ?>" class="card p-6 flex items-start gap-4 hover:shadow-xl hover:-translate-y-1 transition group">
-          <span class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-blue-600 flex items-center justify-center text-2xl transition"><?php echo e($department['icon']); ?></span>
+          <span class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-2xl transition"><?php echo department_icon($department['icon']); ?></span>
           <div>
             <h3 class="font-bold text-slate-800"><?php echo e($department['name']); ?></h3>
             <p class="text-sm text-slate-500 mt-1"><?php echo e($department['description']); ?></p>
@@ -112,7 +112,7 @@ include 'includes/header.php';
         <span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Our Doctors</span>
         <h2 class="text-3xl font-extrabold text-slate-800 mt-1">Meet our specialists</h2>
       </div>
-      <a href="<?php echo url('doctors.php'); ?>" class="text-blue-600 font-semibold text-sm hover:underline">View all →</a>
+      <a href="<?php echo url('doctors.php'); ?>" class="text-blue-600 font-semibold text-sm hover:underline">View all <i class="icofont-simple-right"></i></a>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       <?php foreach ($doctors as $doctor) { ?>
@@ -128,7 +128,7 @@ include 'includes/header.php';
         <span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Diagnostic Services</span>
         <h2 class="text-3xl font-extrabold text-slate-800 mt-1">Modern tests, accurate reports</h2>
       </div>
-      <a href="<?php echo url('services.php'); ?>" class="text-blue-600 font-semibold text-sm hover:underline">All services →</a>
+      <a href="<?php echo url('services.php'); ?>" class="text-blue-600 font-semibold text-sm hover:underline">All services <i class="icofont-simple-right"></i></a>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <?php foreach ($services as $service) { ?>
@@ -155,10 +155,10 @@ include 'includes/header.php';
       </div>
     </div>
     <ul class="space-y-5">
-      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">✔</span><div><h3 class="font-bold text-slate-800">Experienced specialists</h3><p class="text-sm text-slate-500">Qualified doctors across all major departments.</p></div></li>
-      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">✔</span><div><h3 class="font-bold text-slate-800">Easy online booking</h3><p class="text-sm text-slate-500">Book as a guest or with an account, for yourself or your family.</p></div></li>
-      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">✔</span><div><h3 class="font-bold text-slate-800">Modern diagnostic lab</h3><p class="text-sm text-slate-500">Digital X-ray, ultrasound, ECG, pathology and more under one roof.</p></div></li>
-      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">✔</span><div><h3 class="font-bold text-slate-800">Long opening hours</h3><p class="text-sm text-slate-500"><?php echo e(get_setting('opening_hours')); ?></p></div></li>
+      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="icofont-check"></i></span><div><h3 class="font-bold text-slate-800">Experienced specialists</h3><p class="text-sm text-slate-500">Qualified doctors across all major departments.</p></div></li>
+      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="icofont-check"></i></span><div><h3 class="font-bold text-slate-800">Easy online booking</h3><p class="text-sm text-slate-500">Book as a guest or with an account, for yourself or your family.</p></div></li>
+      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="icofont-check"></i></span><div><h3 class="font-bold text-slate-800">Modern diagnostic lab</h3><p class="text-sm text-slate-500">Digital X-ray, ultrasound, ECG, pathology and more under one roof.</p></div></li>
+      <li class="flex gap-4"><span class="w-10 h-10 shrink-0 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center"><i class="icofont-check"></i></span><div><h3 class="font-bold text-slate-800">Long opening hours</h3><p class="text-sm text-slate-500"><?php echo e(get_setting('opening_hours')); ?></p></div></li>
     </ul>
   </section>
 
@@ -170,17 +170,17 @@ include 'includes/header.php';
     </div>
     <div class="grid md:grid-cols-3 gap-5">
       <div class="card p-6">
-        <div class="text-amber-400 mb-3">★★★★★</div>
+        <div class="text-amber-400 mb-3"><?php echo str_repeat('<i class="icofont-star"></i>', 5); ?></div>
         <p class="text-sm text-slate-600">“Booking was so simple. I got my slot in two minutes and the doctor was on time.”</p>
         <div class="flex items-center gap-3 mt-5"><div class="w-10 h-10 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">R</div><span class="font-semibold text-slate-800 text-sm">Rahim Uddin</span></div>
       </div>
       <div class="card p-6">
-        <div class="text-amber-400 mb-3">★★★★★</div>
+        <div class="text-amber-400 mb-3"><?php echo str_repeat('<i class="icofont-star"></i>', 5); ?></div>
         <p class="text-sm text-slate-600">“I booked for my mother from my own account. Very helpful and caring staff.”</p>
         <div class="flex items-center gap-3 mt-5"><div class="w-10 h-10 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">S</div><span class="font-semibold text-slate-800 text-sm">Salma Akter</span></div>
       </div>
       <div class="card p-6">
-        <div class="text-amber-400 mb-3">★★★★★</div>
+        <div class="text-amber-400 mb-3"><?php echo str_repeat('<i class="icofont-star"></i>', 5); ?></div>
         <p class="text-sm text-slate-600">“I don't have an account but could still book as a guest. Great experience.”</p>
         <div class="flex items-center gap-3 mt-5"><div class="w-10 h-10 text-sm rounded-full bg-gradient-to-br from-blue-500 to-sky-400 text-white font-bold flex items-center justify-center shrink-0">K</div><span class="font-semibold text-slate-800 text-sm">Karim Mia</span></div>
       </div>

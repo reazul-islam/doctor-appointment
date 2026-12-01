@@ -48,10 +48,10 @@ include 'includes/page-hero.php';
 
   <section class="max-w-6xl mx-auto px-4 mt-12 grid md:grid-cols-5 gap-8">
     <div class="md:col-span-2 space-y-4">
-      <div class="card p-5 flex gap-4"><span class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-xl">📍</span><div><h3 class="font-semibold text-slate-800">Address</h3><p class="text-sm text-slate-500"><?php echo e(get_setting('clinic_address')); ?></p></div></div>
-      <div class="card p-5 flex gap-4"><span class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-xl">📞</span><div><h3 class="font-semibold text-slate-800">Phone</h3><p class="text-sm text-slate-500"><?php echo e(get_setting('clinic_phone')); ?></p></div></div>
-      <div class="card p-5 flex gap-4"><span class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-xl">🕒</span><div><h3 class="font-semibold text-slate-800">Opening hours</h3><p class="text-sm text-slate-500"><?php echo e(get_setting('opening_hours')); ?></p></div></div>
-      <div class="rounded-2xl h-44 bg-gradient-to-br from-blue-100 to-sky-100 flex items-center justify-center text-slate-500 text-sm border border-blue-200">🗺️ Map placeholder</div>
+      <div class="card p-5 flex gap-4"><span class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-xl text-blue-600"><i class="icofont-location-pin"></i></span><div><h3 class="font-semibold text-slate-800">Address</h3><p class="text-sm text-slate-500"><?php echo e(get_setting('clinic_address')); ?></p></div></div>
+      <div class="card p-5 flex gap-4"><span class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-xl text-blue-600"><i class="icofont-phone"></i></span><div><h3 class="font-semibold text-slate-800">Phone</h3><p class="text-sm text-slate-500"><?php echo e(get_setting('clinic_phone')); ?></p></div></div>
+      <div class="card p-5 flex gap-4"><span class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-xl text-blue-600"><i class="icofont-clock-time"></i></span><div><h3 class="font-semibold text-slate-800">Opening hours</h3><p class="text-sm text-slate-500"><?php echo e(get_setting('opening_hours')); ?></p></div></div>
+      <div class="rounded-2xl h-44 bg-gradient-to-br from-blue-100 to-sky-100 flex items-center justify-center text-slate-500 text-sm border border-blue-200"><i class="icofont-google-map text-xl mr-2"></i> Map placeholder</div>
     </div>
 
     <form method="post" action="<?php echo url('contact.php'); ?>" class="md:col-span-3 card p-6 space-y-4">

@@ -27,7 +27,7 @@ include 'includes/page-hero.php';
       <?php $doctor_count = count($department['doctors']); ?>
       <div class="card p-6">
         <div class="flex items-center gap-4">
-          <span class="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center text-2xl"><?php echo e($department['icon']); ?></span>
+          <span class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl"><?php echo department_icon($department['icon']); ?></span>
           <div>
             <h3 class="font-bold text-slate-800 text-lg"><?php echo e($department['name']); ?></h3>
             <p class="text-xs text-blue-600 font-medium"><?php echo $doctor_count; ?> <?php if ($doctor_count == 1) { echo 'doctor'; } else { echo 'doctors'; } ?></p>

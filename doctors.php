@@ -49,7 +49,7 @@ include 'includes/page-hero.php';
           <option value="<?php echo $department['id']; ?>" <?php echo $selected; ?>><?php echo e($department['name']); ?></option>
         <?php } ?>
       </select>
-      <button type="submit" class="btn btn-primary">🔍 Search</button>
+      <button type="submit" class="btn btn-primary"><i class="icofont-search-1"></i> Search</button>
     </form>
 
     <?php if (count($doctors) == 0) { ?>

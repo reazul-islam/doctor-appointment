@@ -35,6 +35,7 @@ $menu_items = array(
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/icofont@1.0.0/dist/icofont.min.css">
   <link rel="stylesheet" href="<?php echo url('assets/css/custom.css'); ?>">
 </head>
 <body class="bg-slate-50 text-slate-700">
@@ -42,8 +43,8 @@ $menu_items = array(
   <!-- Top info bar (clinic info comes from Settings) -->
   <div class="bg-blue-900 text-blue-100 text-xs hidden md:block">
     <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between">
-      <span>📍 <?php echo e(get_setting('clinic_address')); ?> &nbsp;&nbsp; 🕒 <?php echo e(get_setting('opening_hours')); ?></span>
-      <span>📞 Call us: <?php echo e(get_setting('clinic_phone')); ?></span>
+      <span><i class="icofont-location-pin"></i> <?php echo e(get_setting('clinic_address')); ?> &nbsp;&nbsp; <i class="icofont-clock-time"></i> <?php echo e(get_setting('opening_hours')); ?></span>
+      <span><i class="icofont-phone"></i> Call us: <?php echo e(get_setting('clinic_phone')); ?></span>
     </div>
   </div>
 
@@ -75,7 +76,7 @@ $menu_items = array(
         <a href="<?php echo url('book-appointment.php'); ?>" class="btn btn-primary btn-sm">Book Appointment</a>
       </div>
 
-      <button id="menu-button" class="md:hidden p-2 text-2xl" aria-label="Menu">☰</button>
+      <button id="menu-button" class="md:hidden p-2 text-2xl" aria-label="Menu"><i class="icofont-navigation-menu"></i></button>
     </div>
 
     <!-- Mobile menu (shown/hidden by assets/js/main.js) -->

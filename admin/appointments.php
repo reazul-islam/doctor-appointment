@@ -144,7 +144,7 @@ include 'includes/header.php';
       Showing <?php echo count($appointments); ?> appointments ·
       <?php if ($is_code_search) { ?>code search looks at bookings made on <?php echo format_date($booked_on); ?> (use the date box to change the day)<?php } else { ?>the date box filters the appointment day<?php } ?>
     </p>
-    <a href="appointment-add.php" class="btn btn-primary btn-sm">➕ Add appointment</a>
+    <a href="appointment-add.php" class="btn btn-primary btn-sm"><i class="icofont-plus-circle"></i> Add appointment</a>
   </div>
 
   <div class="card overflow-hidden">

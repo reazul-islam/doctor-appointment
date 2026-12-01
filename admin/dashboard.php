@@ -37,10 +37,10 @@ include 'includes/header.php';
 ?>
 
   <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-2xl">👨‍⚕️</span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $doctors['total']; ?></div><div class="text-sm text-slate-500">Doctors</div></div></div>
-    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-sky-50 flex items-center justify-center text-2xl">👥</span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $patients['total']; ?></div><div class="text-sm text-slate-500">Registered patients</div></div></div>
-    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center text-2xl">📅</span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $today['total']; ?></div><div class="text-sm text-slate-500">Today's appointments</div></div></div>
-    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-2xl">⏳</span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $pending['total']; ?></div><div class="text-sm text-slate-500">Pending appointments</div></div></div>
+    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl"><i class="icofont-doctor"></i></span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $doctors['total']; ?></div><div class="text-sm text-slate-500">Doctors</div></div></div>
+    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl"><i class="icofont-users-alt-4"></i></span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $patients['total']; ?></div><div class="text-sm text-slate-500">Registered patients</div></div></div>
+    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-2xl"><i class="icofont-calendar"></i></span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $today['total']; ?></div><div class="text-sm text-slate-500">Today's appointments</div></div></div>
+    <div class="card p-5 flex items-center gap-4"><span class="w-12 h-12 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl"><i class="icofont-hour-glass"></i></span><div><div class="text-2xl font-extrabold text-slate-800"><?php echo $pending['total']; ?></div><div class="text-sm text-slate-500">Pending appointments</div></div></div>
   </div>
 
   <div class="grid xl:grid-cols-3 gap-6 mt-6">
@@ -71,10 +71,10 @@ include 'includes/header.php';
       <div class="card p-6">
         <h3 class="font-bold text-slate-800 mb-4">Quick actions</h3>
         <div class="grid grid-cols-2 gap-3 text-sm font-medium text-center">
-          <a href="appointment-add.php" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100">➕<br>Add appointment</a>
-          <a href="doctors.php" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100">👨‍⚕️<br>Doctors</a>
-          <a href="reports.php" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100">📊<br>Reports</a>
-          <a href="messages.php" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100">✉️<br>Messages (<?php echo $messages['total']; ?>)</a>
+          <a href="appointment-add.php" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100"><i class="icofont-plus-circle text-2xl"></i><br>Add appointment</a>
+          <a href="doctors.php" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100"><i class="icofont-doctor text-2xl"></i><br>Doctors</a>
+          <a href="reports.php" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100"><i class="icofont-chart-bar-graph text-2xl"></i><br>Reports</a>
+          <a href="messages.php" class="rounded-xl bg-blue-50 text-blue-700 p-4 hover:bg-blue-100"><i class="icofont-envelope text-2xl"></i><br>Messages (<?php echo $messages['total']; ?>)</a>
         </div>
       </div>
 

@@ -32,7 +32,7 @@ CREATE TABLE departments (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     name        VARCHAR(100) NOT NULL,
     description TEXT NULL,
-    icon        VARCHAR(10) NULL,                      -- an emoji, keeps things simple
+    icon        VARCHAR(50) NULL,                      -- an IcoFont class name, e.g. icofont-heart-beat (icofont.com/icons)
     is_active   TINYINT(1) NOT NULL DEFAULT 1
 );
 
@@ -186,12 +186,12 @@ INSERT INTO users (name, mobile, password, role, age, gender) VALUES
 
 -- Departments
 INSERT INTO departments (name, description, icon) VALUES
-('Cardiology',       'Heart and blood vessel care.',              '❤️'),
-('Neurology',        'Brain, spine and nerve disorders.',         '🧠'),
-('Pediatrics',       'Healthcare for babies and children.',       '👶'),
-('Orthopedics',      'Bones, joints and muscles.',                '🦴'),
-('Gynecology',       'Women''s health and pregnancy care.',       '🌸'),
-('General Medicine', 'General check-ups and common illnesses.',   '🩺');
+('Cardiology',       'Heart and blood vessel care.',              'icofont-heart-beat'),
+('Neurology',        'Brain, spine and nerve disorders.',         'icofont-brain-alt'),
+('Pediatrics',       'Healthcare for babies and children.',       'icofont-baby'),
+('Orthopedics',      'Bones, joints and muscles.',                'icofont-bone'),
+('Gynecology',       'Women''s health and pregnancy care.',       'icofont-female'),
+('General Medicine', 'General check-ups and common illnesses.',   'icofont-stethoscope-alt');
 
 -- Doctors
 INSERT INTO doctors (department_id, name, qualification, specialization, experience_years, fee, bio) VALUES

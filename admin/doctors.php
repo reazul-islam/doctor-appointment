@@ -45,7 +45,7 @@ include 'includes/header.php';
 
   <div class="flex justify-between items-center mb-4">
     <p class="text-sm text-slate-500"><?php echo count($doctors); ?> doctors</p>
-    <a href="doctor-form.php" class="btn btn-primary btn-sm">➕ Add doctor</a>
+    <a href="doctor-form.php" class="btn btn-primary btn-sm"><i class="icofont-plus-circle"></i> Add doctor</a>
   </div>
 
   <div class="card overflow-hidden"><div class="overflow-x-auto"><table class="tbl">
@@ -71,7 +71,7 @@ include 'includes/header.php';
           </td>
           <td>
             <div class="flex flex-wrap gap-1">
-              <a href="doctor-schedule.php?doctor_id=<?php echo $doctor['id']; ?>" class="btn btn-outline btn-sm">🕒 Schedule</a>
+              <a href="doctor-schedule.php?doctor_id=<?php echo $doctor['id']; ?>" class="btn btn-outline btn-sm"><i class="icofont-clock-time"></i> Schedule</a>
               <a href="doctor-form.php?id=<?php echo $doctor['id']; ?>" class="btn btn-outline btn-sm">Edit</a>
               <form method="post" action="doctors.php">
                 <input type="hidden" name="action" value="toggle">
