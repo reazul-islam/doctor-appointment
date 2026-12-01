@@ -28,9 +28,10 @@ When converting a design page to PHP, keep its Tailwind markup and only replace 
 - [x] `includes/page-hero.php` (shared blue title banner)
 
 ## Phase 3 – Authentication + user layout
-- [ ] `register.php`, `login.php`, `logout.php` (mobile number only, role redirect)
-- [ ] `user/includes/` (sidebar, bell icon with unread count)
-- [ ] Basic `user/dashboard.php`
+- [x] `register.php`, `login.php`, `logout.php` (mobile number only, role redirect)
+- [x] `assets/js/register.js` (form check; server checks too)
+- [x] `user/includes/` (sidebar, bell icon with unread count)
+- [x] Basic `user/dashboard.php` (welcome + counts; next appointment and recent table come in Phase 5)
 
 ## Phase 4 – Booking flow (core feature)
 - [ ] `book-appointment.php` (guest and user, Myself / Someone else, 5-booking limit)
