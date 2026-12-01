@@ -19,12 +19,13 @@ When converting a design page to PHP, keep its Tailwind markup and only replace 
 - [x] `includes/doctor-card.php` (reused by doctors page in Phase 2)
 
 ## Phase 2 – Public info pages
-- [ ] `about.php`, `faq.php`
-- [ ] `services.php` (category filter)
-- [ ] `departments.php`
-- [ ] `doctors.php` (department filter, name search)
-- [ ] `doctor-profile.php` (schedule display, Book button)
-- [ ] `contact.php` (saves message, notifies admins)
+- [x] `about.php`, `faq.php`
+- [x] `services.php` (category filter)
+- [x] `departments.php`
+- [x] `doctors.php` (department filter, name search)
+- [x] `doctor-profile.php` (schedule display, Book button)
+- [x] `contact.php` (saves message, notifies admins)
+- [x] `includes/page-hero.php` (shared blue title banner)
 
 ## Phase 3 – Authentication + user layout
 - [ ] `register.php`, `login.php`, `logout.php` (mobile number only, role redirect)
