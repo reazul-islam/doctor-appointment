@@ -32,10 +32,10 @@ $menu_items = array(
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?php echo e($page_title); ?> | <?php echo e(get_setting('clinic_name', 'MediCare')); ?></title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="<?php echo url('assets/vendor/tailwind.js'); ?>"></script>
   <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }</script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/icofont@1.0.0/dist/icofont.min.css">
+  <link rel="stylesheet" href="<?php echo url('assets/vendor/inter/inter.css'); ?>">
+  <link rel="stylesheet" href="<?php echo url('assets/vendor/icofont/icofont.min.css'); ?>">
   <link rel="stylesheet" href="<?php echo url('assets/css/custom.css'); ?>">
 </head>
 <body class="bg-slate-50 text-slate-700">
