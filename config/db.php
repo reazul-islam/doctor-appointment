@@ -38,6 +38,7 @@ $db_host = env_value('DB_HOST', 'localhost', $env);
 $db_user = env_value('DB_USER', 'root', $env);
 $db_pass = env_value('DB_PASS', '', $env);
 $db_name = env_value('DB_NAME', 'medicare_db', $env);
+$db_port = (int) env_value('DB_PORT', '3306', $env);
 
 // Use the clinic's local time for all dates and times
 date_default_timezone_set('Asia/Dhaka');
@@ -55,7 +56,7 @@ if (stripos($project_folder, $web_root) === 0) {
 }
 
 // Connect to MySQL. $conn is used by the helper functions in includes/functions.php
-$conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+$conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name, $db_port);
 if (!$conn) {
     die('Database connection failed: ' . mysqli_connect_error());
 }
