@@ -19,15 +19,25 @@ function load_env($file) {
     return $values;
 }
 
-$env = load_env(dirname(__DIR__) . '/.env');
-if (count($env) === 0) {
-    die('Missing .env file. Copy .env.example to .env and set your database login.');
+// Find one setting. Order: 1) the .env file, 2) a real server/CI environment variable,
+// 3) the default. This way a CI pipeline or server can set DB_HOST, DB_USER ... without a .env file.
+function env_value($name, $default, $env) {
+    if (isset($env[$name])) {
+        return $env[$name];
+    }
+    $server_value = getenv($name);
+    if ($server_value !== false) {
+        return $server_value;
+    }
+    return $default;
 }
 
-$db_host = isset($env['DB_HOST']) ? $env['DB_HOST'] : 'localhost';
-$db_user = isset($env['DB_USER']) ? $env['DB_USER'] : 'root';
-$db_pass = isset($env['DB_PASS']) ? $env['DB_PASS'] : '';
-$db_name = isset($env['DB_NAME']) ? $env['DB_NAME'] : 'medicare_db';
+$env = load_env(dirname(__DIR__) . '/.env');
+
+$db_host = env_value('DB_HOST', 'localhost', $env);
+$db_user = env_value('DB_USER', 'root', $env);
+$db_pass = env_value('DB_PASS', '', $env);
+$db_name = env_value('DB_NAME', 'medicare_db', $env);
 
 // Use the clinic's local time for all dates and times
 date_default_timezone_set('Asia/Dhaka');
