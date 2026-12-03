@@ -1,9 +1,33 @@
 <?php
-// Database connection settings. Change these if your MySQL is different.
-$db_host = 'localhost';
-$db_user = 'root';
-$db_pass = 'admin';
-$db_name = 'medicare_db';
+// Read the database settings from the ".env" file in the project folder.
+// Each line looks like NAME=value. Empty lines and lines starting with # are skipped.
+function load_env($file) {
+    $values = [];
+    if (!is_readable($file)) {
+        return $values;
+    }
+    $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || $line[0] === '#' || strpos($line, '=') === false) {
+            continue;
+        }
+        $parts = explode('=', $line, 2);
+        // Remove optional quotes around the value: DB_PASS="secret"
+        $values[trim($parts[0])] = trim(trim($parts[1]), '"\'');
+    }
+    return $values;
+}
+
+$env = load_env(dirname(__DIR__) . '/.env');
+if (count($env) === 0) {
+    die('Missing .env file. Copy .env.example to .env and set your database login.');
+}
+
+$db_host = isset($env['DB_HOST']) ? $env['DB_HOST'] : 'localhost';
+$db_user = isset($env['DB_USER']) ? $env['DB_USER'] : 'root';
+$db_pass = isset($env['DB_PASS']) ? $env['DB_PASS'] : '';
+$db_name = isset($env['DB_NAME']) ? $env['DB_NAME'] : 'medicare_db';
 
 // Use the clinic's local time for all dates and times
 date_default_timezone_set('Asia/Dhaka');

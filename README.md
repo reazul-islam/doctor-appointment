@@ -39,8 +39,9 @@ Full list: [docs/FEATURES.md](docs/FEATURES.md) · Build plan: [docs/PHASES.md](
    [database/schema.sql](database/schema.sql) and press **Go**.
    This creates the database `medicare_db` with all tables and sample data
    (it drops and re-creates `medicare_db`, so importing again resets everything).
-4. **Check the database login** in [config/db.php](config/db.php). XAMPP's `root` user normally has
-   an **empty password**, so set `$db_pass = '';` if yours is empty.
+4. **Set the database login.** Copy [.env.example](.env.example) to `.env` and edit it.
+   XAMPP's `root` user normally has an **empty password**, so leave `DB_PASS=` empty if yours is empty.
+   (`.env` is ignored by git, so your password is never committed.)
 5. Open <http://localhost/doctor-appointment/>
 
 > **No XAMPP?** You can also run PHP's built-in server from the project folder:
@@ -99,7 +100,7 @@ doctor-appointment/
 
 | Problem | Fix |
 |---|---|
-| "Database connection failed" | MySQL is not running, or the password in `config/db.php` is wrong. |
+| "Database connection failed" | MySQL is not running, or the password in `.env` is wrong. |
 | Pages look unstyled / icons are empty boxes | The CDN files could not load. Check your internet connection. |
 | Photo upload says it cannot save | Make sure PHP can write to `assets/images/doctors/` (the folder is created automatically). |
 | Wrong time or date on bookings | The time zone is set in `config/db.php` (`Asia/Dhaka`). Change it there. |

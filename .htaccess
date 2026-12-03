@@ -1,0 +1,4 @@
+# Stop Apache from showing the .env file (it holds the database password).
+<Files ".env">
+    Require all denied
+</Files>

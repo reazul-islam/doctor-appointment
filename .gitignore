@@ -1,3 +1,6 @@
+# Your own database password lives in .env (copy .env.example). Never commit it.
+.env
+
 # Photos uploaded through the admin panel are data, not code: keep them out of git.
 # (the folder itself stays, because of the .gitkeep file)
 assets/images/doctors/*
